@@ -1,0 +1,12 @@
+{
+  "name": "ie-rca-capa-v2",
+  "version": "2.0.0",
+  "description": "IE RCA, 4W1H Fishbone & CAPA System — Precision CNC Turning Line",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
