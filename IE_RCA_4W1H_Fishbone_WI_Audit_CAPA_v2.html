@@ -665,17 +665,8 @@ input:focus, select:focus, textarea:focus {
                 <span>อัปโหลด Excel (.xlsx) / CSV</span>
                 <input type="file" id="csvFileInput" accept=".xlsx,.xls,.csv,.txt" class="hidden" onchange="handleFileUpload(event)" />
               </label>
-              <button onclick="loadVendorExcel()" class="px-3 py-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-xs font-semibold text-emerald-700">
-                โหลด Excel จริง (vendor)
-              </button>
               <button onclick="loadSimulationMode('baseline')" class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700">
-                โหลด Baseline (1–14 พ.ย.)
-              </button>
-              <button onclick="loadSimulationMode('spike_mc03')" class="px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-medium text-rose-700">
-                จำลอง Thermal Spike (MC-03)
-              </button>
-              <button onclick="loadSimulationMode('lot_issue')" class="px-3 py-2 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-xs font-medium text-amber-800">
-                จำลอง Lot Drift (ST41-03)
+                โหลดข้อมูลตัวอย่างทดสอบ (Baseline)
               </button>
             </div>
             <div id="intakeValidationBadge" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
