@@ -551,24 +551,20 @@ input:focus, select:focus, textarea:focus {
         <div class="flex justify-between"><span class="text-slate-400">โหมดข้อมูล:</span><span id="sidebarDataMode" class="text-sky-300 font-medium">Baseline 14d</span></div>
       </div>
 
-      <!-- 4 Navigation Modules -->
+      <!-- 3 Navigation Modules -->
       <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
-        <p class="px-3 pt-1 pb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">4 โมดูลวิศวกรรมอุตสาหการ</p>
+        <p class="px-3 pt-1 pb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">3 ขั้นตอนทำงานจริง</p>
         <button data-mod="intake" class="nav-btn active w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-left">
           <i data-lucide="database" class="w-4 h-4 shrink-0"></i>
-          <span>1. Data Intake &amp; Overview</span>
+          <span>1. นำเข้าข้อมูล &amp; ภาพรวม</span>
         </button>
         <button data-mod="rca" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-left text-slate-300">
           <i data-lucide="git-merge" class="w-4 h-4 shrink-0"></i>
-          <span>2. 4W1H &amp; Fishbone</span>
+          <span>2. วิเคราะห์สาเหตุ (RCA)</span>
         </button>
         <button data-mod="tools" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-left text-slate-300">
-          <i data-lucide="wrench" class="w-4 h-4 shrink-0"></i>
-          <span>3. IE Tools &amp; CAPA</span>
-        </button>
-        <button data-mod="post" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-left text-slate-300">
-          <i data-lucide="trending-up" class="w-4 h-4 shrink-0"></i>
-          <span>4. Post-Improvement Entry</span>
+          <i data-lucide="clipboard-check" class="w-4 h-4 shrink-0"></i>
+          <span>3. CAPA &amp; วัดผลหลังแก้</span>
         </button>
       </nav>
 
@@ -621,19 +617,16 @@ input:focus, select:focus, textarea:focus {
           </div>
         </div>
 
-        <!-- Top 4-Tab Navigation Bar -->
-        <nav aria-label="4 โมดูลหลัก" class="inline-flex items-center gap-1 bg-slate-100/90 p-1 rounded-xl border border-slate-200/80 overflow-x-auto max-w-full">
+        <!-- Top 3-Tab Navigation Bar -->
+        <nav aria-label="3 ขั้นตอนหลัก" class="inline-flex items-center gap-1 bg-slate-100/90 p-1 rounded-xl border border-slate-200/80 overflow-x-auto max-w-full">
           <button type="button" data-mod="intake" class="top-tab active shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold">
-            1. Intake &amp; Overview
+            1. นำเข้าข้อมูล &amp; ภาพรวม
           </button>
           <button type="button" data-mod="rca" class="top-tab shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold">
-            2. 4W1H &amp; Fishbone
+            2. วิเคราะห์สาเหตุ (RCA)
           </button>
           <button type="button" data-mod="tools" class="top-tab shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold">
-            3. IE Tools &amp; CAPA
-          </button>
-          <button type="button" data-mod="post" class="top-tab shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold">
-            4. Post-Improvement Entry
+            3. CAPA &amp; วัดผลหลังแก้
           </button>
         </nav>
       </header>
@@ -832,170 +825,147 @@ input:focus, select:focus, textarea:focus {
         </section>
 
         <!-- ============================================================= -->
-        <!-- MODULE 2: 4W1H & FISHBONE -->
+        <!-- MODULE 2: 4W1H & FISHBONE (SIMPLIFIED TOP-DEFECT FOCUS) -->
         <!-- ============================================================= -->
         <section id="mod-rca" class="module-view hidden space-y-5">
-          <!-- Collapsible Controls for Descriptions -->
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-semibold text-slate-600">เครื่องมือควบคุมมุมมองรายละเอียด</span>
-            <div class="flex gap-2">
-              <button type="button" onclick="toggleDetail('factHypGrid', this)" class="px-3 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-xs font-medium text-steel-800">ซ่อนความหมาย Fact / Hypothesis</button>
-              <button type="button" onclick="toggleDetail('w41hBody', this)" class="px-3 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-xs font-medium text-steel-800">ซ่อนกรอบ 4W1H</button>
-            </div>
-          </div>
 
-          <!-- Data-Driven Top Findings (Pareto 80/20) -->
-          <div class="panel p-5 space-y-3 border-l-4 border-l-steel-700">
+          <!-- 1. AI Auto-Analysis of Highest Scrap/Defect + Approve/Edit/Reject Gate -->
+          <div class="panel p-5 border-l-4 border-l-rose-500 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 class="text-sm font-bold text-steel-900">สรุปประเด็นวิกฤตอัตโนมัติจากไฟล์ (Pareto 80/20 &amp; Data-Driven 6M)</h3>
-                <p class="text-xs text-slate-500">วิเคราะห์จากข้อมูลจริงในโมดูล 1 — เลือกส่งเข้า CAPA ทันที (Fast-Track) หรือเจาะลึก 5-Why เฉพาะเคสซับซ้อน</p>
+                <h3 class="text-sm font-bold text-steel-900">ผลวิเคราะห์สาเหตุของเสียที่สูงที่สุดจากเอกสาร (AI Auto-Analysis)</h3>
+                <p class="text-xs text-slate-500">วิเคราะห์อันดับ 1 จากไฟล์ข้อมูลอัตโนมัติ — เลือก <strong>อนุมัติ</strong>, <strong>ปรับแก้ไข</strong> หรือ <strong>ไม่อนุมัติ</strong></p>
               </div>
-              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-steel-100 text-steel-800">Auto-Analyzed</span>
+              <span id="aiApprovalBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-800">รออนุมัติจากวิศวกร</span>
             </div>
-            <div id="autoInsightsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+            <div id="topDefectHeroBox" class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3"></div>
           </div>
 
-          <!-- Fact vs Hypothesis Banner -->
-          <div id="factHypGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="panel p-4 border-l-4 border-l-steel-700">
-              <div class="flex items-center gap-2 text-xs font-bold text-steel-800 uppercase mb-1">
-                <i data-lucide="check-square" class="w-4 h-4 text-steel-700"></i> Fact (ข้อเท็จจริงจากข้อมูล/วัดจริง)
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                MC-03 มี Scrap Rate สูงสุดและ Coolant 29.1–29.9°C; Shift B มีความแปรปรวนสูงกว่า Shift A; LOT-ST41-03 สัมพันธ์กับ Burr_Edge และ Length_Short; MC-04 มี Drift ช่วงปลายงวด (8–14 พ.ย.)
-              </p>
-            </div>
-            <div class="panel p-4 border-l-4 border-l-amber-500">
-              <div class="flex items-center gap-2 text-xs font-bold text-amber-800 uppercase mb-1">
-                <i data-lucide="help-circle" class="w-4 h-4 text-amber-600"></i> Hypothesis (ห้ามเคาะว่าเป็นที่เครื่องจักรเพียงอย่างเดียว)
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                ปรับน้ำหนักสมมติฐาน (Contribution Weight) ทั้ง 6 ก้างปลาแบบอิสระโดย <strong>ไม่บังคับรวม 100% ที่ Machine</strong> แล้วตรวจ Gemba/Gage R&amp;R/WI ก่อนย้ายเข้า CAPA
-              </p>
-            </div>
-          </div>
-
-          <!-- Interactive 4W1H Problem Framing Cards -->
+          <!-- 2. Compact 4W1H Summary (Auto-filled from File) -->
           <div class="panel p-5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 class="text-sm font-bold text-steel-800">4W1H Problem Framing (กรอบตั้งต้นก่อนผูกก้างปลา)</h3>
-                <p class="text-xs text-slate-500">แก้ไขได้และบันทึกอัตโนมัติใน localStorage</p>
+                <h3 class="text-sm font-bold text-steel-800">สรุปปัญหา 4W1H (ดึงจากไฟล์อัตโนมัติ)</h3>
+                <p class="text-xs text-slate-500">แก้ไขเพิ่มเติมได้ตามหน้างาน</p>
               </div>
-              <button type="button" onclick="saveW41h()" class="px-3 py-1.5 rounded-lg bg-steel-800 text-white text-xs font-semibold">บันทึก 4W1H</button>
+              <button type="button" onclick="saveW41h()" class="px-3 py-1.5 rounded-lg bg-steel-800 hover:bg-steel-700 text-white text-xs font-semibold">บันทึก 4W1H</button>
             </div>
             <div id="w41hBody" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <label class="font-bold text-steel-800 block mb-1">What (เกิดอะไรขึ้น)</label>
-                <textarea id="w4What" rows="3" class="w-full p-2 rounded-lg border border-slate-300 bg-white">OD_Oversize, Surface_Roughness, Burr_Edge และ Length_Short เกินเป้า 1.20%</textarea>
+                <label class="font-bold text-steel-800 block mb-1">What (ของเสียหลัก)</label>
+                <textarea id="w4What" rows="2" class="w-full p-2 rounded-lg border border-slate-300 bg-white"></textarea>
               </div>
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <label class="font-bold text-steel-800 block mb-1">Where (เกิดที่ไหน)</label>
-                <textarea id="w4Where" rows="3" class="w-full p-2 rounded-lg border border-slate-300 bg-white">MC-03 สูงสุด, MC-04 Drift หลัง 8 พ.ย., ลามไปจุดตรวจ QC &amp; บาร์ LOT-ST41-03</textarea>
+                <label class="font-bold text-steel-800 block mb-1">Where (เครื่องจักรหลัก)</label>
+                <textarea id="w4Where" rows="2" class="w-full p-2 rounded-lg border border-slate-300 bg-white"></textarea>
               </div>
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <label class="font-bold text-steel-800 block mb-1">When (เกิดเมื่อไร)</label>
-                <textarea id="w4When" rows="3" class="w-full p-2 rounded-lg border border-slate-300 bg-white">1–14 พ.ย. 2026 โดยเฉพาะ Shift B และช่วงท้ายของการเดินเครื่องต่อเนื่อง</textarea>
+                <label class="font-bold text-steel-800 block mb-1">When (ช่วงเวลา / กะ)</label>
+                <textarea id="w4When" rows="2" class="w-full p-2 rounded-lg border border-slate-300 bg-white"></textarea>
               </div>
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <label class="font-bold text-steel-800 block mb-1">Who (ใครเกี่ยวข้อง)</label>
-                <textarea id="w4Who" rows="3" class="w-full p-2 rounded-lg border border-slate-300 bg-white">Operator Shift A/B, Setup/PM Tech, QC Inspector, Material Handler, IE</textarea>
+                <label class="font-bold text-steel-800 block mb-1">Who (ผู้เกี่ยวข้อง)</label>
+                <textarea id="w4Who" rows="2" class="w-full p-2 rounded-lg border border-slate-300 bg-white"></textarea>
               </div>
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <label class="font-bold text-steel-800 block mb-1">How Much (ผลกระทบเท่าไร)</label>
-                <textarea id="w4HowMuch" rows="3" class="w-full p-2 rounded-lg border border-slate-300 bg-white">Scrap Rate สูงกว่า 1.20% พร้อม Downtime สะสมจาก Sensor_Alarm และ Tool Change</textarea>
+                <label class="font-bold text-steel-800 block mb-1">How Much (ผลกระทบ)</label>
+                <textarea id="w4HowMuch" rows="2" class="w-full p-2 rounded-lg border border-slate-300 bg-white"></textarea>
               </div>
             </div>
           </div>
 
-          <!-- Interactive 6-Bone SVG Fishbone (Ishikawa) Diagram + Multi-Factor Weights -->
+          <!-- 3. Clean Interactive 6M Fishbone -->
           <div class="panel p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 class="text-sm font-bold text-steel-800">Interactive Fishbone / Ishikawa Diagram (6 ก้างปลา: ห้ามเคาะ Machine เดี่ยว)</h3>
-                <p id="fishboneBalanceNote" class="text-xs text-slate-500">คลิกที่ก้างปลาหรือแถบน้ำหนักเพื่อดูสาเหตุย่อยและปรับสัดส่วนสมมติฐาน</p>
+                <h3 class="text-sm font-bold text-steel-800">แผนภาพก้างปลา (Fishbone 6M)</h3>
+                <p id="fishboneBalanceNote" class="text-xs text-slate-500">คลิกที่ก้างปลาหรือปุ่มหมวดด้านล่างเพื่อดูและเพิ่มสาเหตุย่อย</p>
               </div>
-              <span id="machineDominanceAlert" class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">Balanced Multi-Factor View</span>
+              <span id="machineDominanceAlert" class="hidden"></span>
             </div>
 
             <div class="w-full overflow-x-auto bg-slate-50 rounded-xl border border-slate-200 p-2">
               <svg id="fishboneSvg" viewBox="0 0 980 420" class="w-full min-w-[780px] h-auto" role="img" aria-label="แผนภาพก้างปลา 6 ปัจจัย">
-                <!-- Spine -->
                 <line x1="65" y1="210" x2="775" y2="210" stroke="#1F3864" stroke-width="5" stroke-linecap="round" />
-                <!-- Effect Head -->
                 <rect x="775" y="168" width="185" height="84" rx="12" fill="#16283E" />
                 <text x="867" y="198" text-anchor="middle" fill="#E0F2FE" font-size="12" font-weight="700">EFFECT (Scrap &gt; 1.20%)</text>
-                <text x="867" y="219" text-anchor="middle" fill="#FFFFFF" font-size="11">MC-01..05 Multi-Factor</text>
-                <text x="867" y="238" text-anchor="middle" fill="#FDE68A" font-size="10">Not Machine-Only</text>
+                <text x="867" y="219" text-anchor="middle" fill="#FFFFFF" font-size="11">MC-01..05 Root Cause</text>
+                <text x="867" y="238" text-anchor="middle" fill="#FDE68A" font-size="10">6M Analysis</text>
 
-                <!-- Top Bones: Man, Machine, Material -->
                 <g class="bone-node" onclick="selectFishbone('Man')">
                   <line x1="210" y1="210" x2="140" y2="56" stroke="#2F5597" stroke-width="3.5" />
                   <rect x="65" y="18" width="150" height="36" rx="8" fill="#2F5597" />
-                  <text id="svgLblMan" x="140" y="40" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Man (20%)</text>
+                  <text id="svgLblMan" x="140" y="40" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Man</text>
                 </g>
                 <g id="svgSubMan"></g>
 
                 <g class="bone-node" onclick="selectFishbone('Machine')">
                   <line x1="450" y1="210" x2="380" y2="56" stroke="#E11D48" stroke-width="3.5" />
                   <rect x="305" y="18" width="150" height="36" rx="8" fill="#E11D48" />
-                  <text id="svgLblMachine" x="380" y="40" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Machine (30%)</text>
+                  <text id="svgLblMachine" x="380" y="40" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Machine</text>
                 </g>
                 <g id="svgSubMachine"></g>
 
                 <g class="bone-node" onclick="selectFishbone('Material')">
                   <line x1="690" y1="210" x2="620" y2="56" stroke="#D97706" stroke-width="3.5" />
                   <rect x="545" y="18" width="155" height="36" rx="8" fill="#D97706" />
-                  <text id="svgLblMaterial" x="622" y="40" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Material (20%)</text>
+                  <text id="svgLblMaterial" x="622" y="40" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Material</text>
                 </g>
                 <g id="svgSubMaterial"></g>
 
-                <!-- Bottom Bones: Method, Measurement, Environment -->
                 <g class="bone-node" onclick="selectFishbone('Method')">
                   <line x1="210" y1="210" x2="140" y2="364" stroke="#0F766E" stroke-width="3.5" />
                   <rect x="65" y="366" width="154" height="36" rx="8" fill="#0F766E" />
-                  <text id="svgLblMethod" x="142" y="388" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Method (12%)</text>
+                  <text id="svgLblMethod" x="142" y="388" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Method</text>
                 </g>
                 <g id="svgSubMethod"></g>
 
                 <g class="bone-node" onclick="selectFishbone('Measurement')">
                   <line x1="450" y1="210" x2="380" y2="364" stroke="#4338CA" stroke-width="3.5" />
                   <rect x="295" y="366" width="175" height="36" rx="8" fill="#4338CA" />
-                  <text id="svgLblMeasurement" x="382" y="388" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Measurement (10%)</text>
+                  <text id="svgLblMeasurement" x="382" y="388" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Measurement</text>
                 </g>
                 <g id="svgSubMeasurement"></g>
 
                 <g class="bone-node" onclick="selectFishbone('Environment')">
                   <line x1="690" y1="210" x2="620" y2="364" stroke="#475569" stroke-width="3.5" />
                   <rect x="535" y="366" width="170" height="36" rx="8" fill="#475569" />
-                  <text id="svgLblEnvironment" x="620" y="388" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Environment (8%)</text>
+                  <text id="svgLblEnvironment" x="620" y="388" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Environment</text>
                 </g>
                 <g id="svgSubEnvironment"></g>
               </svg>
             </div>
 
-            <!-- Multi-Factor Contribution Weight Sliders -->
-            <div id="fishboneWeightsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
-
-            <!-- Selected Bone Detail & Editable Sub-Causes -->
+            <div id="fishboneWeightsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
             <div id="m41hBox" class="p-4 rounded-xl bg-steel-100/70 border border-steel-700/20 text-xs text-slate-700 space-y-3"></div>
           </div>
 
-          <!-- Fast-Track / 5-Why Builder + Saved Records -->
+          <!-- 4. Gemba Triage Order (Step-by-Step Root Cause Verification) -->
+          <div class="panel p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-steel-900">ลำดับการลงหน้างานตรวจ Root Cause จริง (จากง่าย/เร็ว &rarr; หยุดเครื่อง)</h3>
+                <p class="text-xs text-slate-500">ตัวเลขในไฟล์เป็นเพียง "อาการ" — ไล่ตรวจตาม 4 ขั้นนี้ก่อนสรุปสาเหตุจริง (เชื่อมข้อมูลเป้าจาก 4W1H อัตโนมัติ)</p>
+              </div>
+              <span id="triageProgressBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-steel-100 text-steel-800">ตรวจแล้ว 0 / 4 ขั้น</span>
+            </div>
+            <div id="gembaTriageGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+          </div>
+
+          <!-- 5. Simple RCA Form & Saved List -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <form id="rcaForm" onsubmit="saveRcaItem(event)" class="lg:col-span-5 panel p-5 space-y-3">
               <input type="hidden" id="rcaEditId" />
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="text-sm font-bold text-steel-800">บันทึก RCA (Fast-Track / 5-Why)</h3>
+                <h3 class="text-sm font-bold text-steel-800">บันทึกสาเหตุ (RCA)</h3>
                 <div class="inline-flex bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-[11px] font-semibold">
-                  <button type="button" id="btnModeFast" onclick="setRcaMode('fast')" class="px-2.5 py-1 rounded-md bg-white text-steel-900 shadow-sm">Fast-Track</button>
-                  <button type="button" id="btnModeDeep" onclick="setRcaMode('deep')" class="px-2.5 py-1 rounded-md text-slate-500">5-Why เต็มรูป</button>
+                  <button type="button" id="btnModeFast" onclick="setRcaMode('fast')" class="px-2.5 py-1 rounded-md bg-white text-steel-900 shadow-sm">แบบย่อ (เร็ว)</button>
+                  <button type="button" id="btnModeDeep" onclick="setRcaMode('deep')" class="px-2.5 py-1 rounded-md text-slate-500">5-Why</button>
                 </div>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">ประเด็นปัญหา (Problem Statement)</label>
-                <input type="text" id="rcaIssue" required placeholder="เช่น MC-03 OD_Oversize &amp; Surface_Roughness" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1">ประเด็นปัญหา</label>
+                <input type="text" id="rcaIssue" required placeholder="เช่น MC-03 OD_Oversize สูงสุด" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
               </div>
               <div class="grid grid-cols-2 gap-2.5">
                 <div>
@@ -1010,51 +980,43 @@ input:focus, select:focus, textarea:focus {
                   </select>
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">ประเภทข้อความ</label>
-                  <select id="rcaType" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
-                    <option value="Hypothesis (รอตรวจ Gemba)">Hypothesis (รอตรวจ Gemba)</option>
-                    <option value="Fact Verified">Fact Verified</option>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">สถานะอนุมัติ</label>
+                  <select id="rcaStatus" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white font-semibold">
+                    <option value="Confirmed">Confirmed (อนุมัติ)</option>
+                    <option value="Pending">Pending (รออนุมัติ)</option>
+                    <option value="Rejected">Rejected (ไม่อนุมัติ)</option>
                   </select>
                 </div>
               </div>
               <div class="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">สถานะการยืนยัน (Human-in-the-loop)</label>
-                  <select id="rcaStatus" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white font-semibold">
-                    <option value="Pending">Pending (รอตรวจสอบ)</option>
-                    <option value="Confirmed">Confirmed (ยืนยันแล้ว)</option>
-                    <option value="Rejected">Rejected (ปฏิเสธ)</option>
-                  </select>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">หลักฐานอ้างอิง</label>
+                  <input type="text" id="rcaEvidence" required placeholder="เช่น Coolant 29.9°C" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">ผู้ตรวจสอบ (Engineer)</label>
-                  <input type="text" id="rcaVerifiedBy" placeholder="เช่น วิศวกร IE / QA" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">ผู้ตรวจสอบ</label>
+                  <input type="text" id="rcaVerifiedBy" placeholder="ชื่อวิศวกร" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
                 </div>
               </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Evidence Reference (หลักฐานอ้างอิงบังคับ)</label>
-                <input type="text" id="rcaEvidence" required placeholder="เช่น Log 2026-11-12 Coolant 29.9°C, Gage R&amp;R, WI-CNC-03" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
-              </div>
               <div id="fiveWhyFields" class="hidden space-y-2">
-                <input type="text" id="w1" placeholder="Why 1: อาการ/ความเบี่ยงเบนที่พบ" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
+                <input type="text" id="w1" placeholder="Why 1: อาการที่พบ" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
                 <input type="text" id="w2" placeholder="Why 2: สาเหตุระดับกระบวนการ" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
-                <input type="text" id="w3" placeholder="Why 3: สาเหตุระดับเครื่องมือ/มาตรฐาน/การวัด" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
+                <input type="text" id="w3" placeholder="Why 3: สาเหตุระดับเครื่องมือ/การวัด" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
                 <input type="text" id="w4" placeholder="Why 4: สาเหตุระดับระบบ (ถ้ามี)" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
-                <textarea id="w5" rows="2" placeholder="Why 5 (สมมติฐานที่ต้องยืนยันด้วยหลักฐาน)" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs"></textarea>
+                <textarea id="w5" rows="2" placeholder="Why 5: ต้นตอที่แท้จริง" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs"></textarea>
               </div>
               <div id="fastTrackNote" class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-800">
-                โหมด <strong>Fast-Track</strong>: กรอกเฉพาะประเด็นปัญหา + ปัจจัย 6M + หลักฐาน แล้วบันทึกหรือส่งเข้า CAPA ได้ทันที (ไม่ต้องกรอก 5-Why)
+                กรอกแค่ <strong>ประเด็นปัญหา + 6M + หลักฐาน</strong> แล้วกดบันทึกหรือส่งเข้า CAPA ได้ทันที
               </div>
               <div class="flex gap-2 pt-1">
                 <button type="submit" class="flex-1 bg-steel-800 hover:bg-steel-700 text-white text-xs font-semibold py-2.5 rounded-xl transition">บันทึก RCA</button>
-                <button type="button" onclick="sendFormToCapa()" class="px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">ส่งเข้า CAPA</button>
                 <button type="button" onclick="resetRcaForm()" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-600">ล้าง</button>
               </div>
             </form>
 
             <div class="lg:col-span-7 panel p-5 flex flex-col">
               <div class="flex items-center justify-between mb-3">
-                <h3 class="text-sm font-bold text-steel-800">รายการวิเคราะห์ที่บันทึกไว้</h3>
+                <h3 class="text-sm font-bold text-steel-800">รายการสาเหตุที่บันทึกไว้</h3>
                 <span id="rcaCount" class="text-xs px-2.5 py-0.5 rounded-full bg-steel-100 text-steel-800 font-semibold">0</span>
               </div>
               <div id="rcaList" class="space-y-3 overflow-y-auto max-h-[590px] pr-1"></div>
@@ -1063,43 +1025,32 @@ input:focus, select:focus, textarea:focus {
         </section>
 
         <!-- ============================================================= -->
-        <!-- MODULE 3: IE TOOLS & CAPA -->
+        <!-- MODULE 3: CAPA TRACKER & POST-IMPROVEMENT (MERGED) -->
         <!-- ============================================================= -->
-        <section id="mod-tools" class="module-view hidden space-y-5">
-          <div class="panel p-5 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 class="text-base font-bold text-steel-800">IE Tools Mapping &amp; System Improvement Advisor</h3>
-              <p class="text-xs text-slate-500">จับคู่รูปแบบของเสีย/Downtime กับ Pareto, Stratification, Gage R&amp;R, SPC, Yamazumi, SMED และ Poka-Yoke</p>
-            </div>
-            <select id="ieLossFilter" onchange="renderIeTools()" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
-              <option value="ALL">ทุกกลุ่มความสูญเสีย</option>
-              <option value="Thermal / Drift">Thermal / Drift (MC-03, MC-04)</option>
-              <option value="Shift Gap">Shift Gap (Shift A vs B)</option>
-              <option value="Material Lot">Material Lot (ST41-03)</option>
-              <option value="Changeover / DT">Changeover / Downtime</option>
-            </select>
-          </div>
-          <div id="ieToolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-
+        <section id="mod-tools" class="module-view hidden space-y-6">
+          <!-- Part A: CAPA Tracker -->
           <div class="panel p-5">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
-                <h3 class="text-base font-bold text-steel-800">CAPA Tracker (Containment / Corrective / Preventive)</h3>
-                <p class="text-xs text-slate-500">ติดตามมาตรการแก้เฉพาะหน้า แก้ที่ราก และป้องกันลามไปเครื่องอื่น/WI ฉบับใหม่</p>
+                <h3 class="text-base font-bold text-steel-800">ตารางติดตามงานแก้ไข (CAPA Tracker)</h3>
+                <p class="text-xs text-slate-500">รายการที่ส่งมาจากหน้าวิเคราะห์สาเหตุ (RCA) — ติดตามผู้รับผิดชอบ กำหนดเสร็จ และสถานะ</p>
               </div>
-              <button type="button" onclick="document.getElementById('capaAddForm').classList.toggle('hidden')" class="px-4 py-2 rounded-xl bg-steel-800 hover:bg-steel-700 text-white text-xs font-semibold flex items-center gap-1.5">
-                <i data-lucide="plus" class="w-4 h-4"></i> เพิ่ม CAPA Action
-              </button>
+              <div class="flex gap-2">
+                <button type="button" onclick="clearDefaultCapas()" class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-medium">ล้างรายการทั้งหมด</button>
+                <button type="button" onclick="document.getElementById('capaAddForm').classList.toggle('hidden')" class="px-4 py-2 rounded-xl bg-steel-800 hover:bg-steel-700 text-white text-xs font-semibold flex items-center gap-1.5">
+                  <i data-lucide="plus" class="w-4 h-4"></i> เพิ่ม CAPA เอง
+                </button>
+              </div>
             </div>
 
             <form id="capaAddForm" onsubmit="addCapaRow(event)" class="hidden mb-4 p-4 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
               <select id="cpType" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
-                <option value="Containment">Containment</option>
-                <option value="Corrective">Corrective</option>
-                <option value="Preventive">Preventive</option>
+                <option value="Containment">Containment (แก้เฉพาะหน้า)</option>
+                <option value="Corrective">Corrective (แก้ที่ราก)</option>
+                <option value="Preventive">Preventive (ป้องกันเกิดซ้ำ)</option>
               </select>
-              <input type="text" id="cpWiRev" placeholder="WI_Rev เช่น WI-CNC-03 Rev.3" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white" />
-              <input type="text" id="cpAction" required placeholder="รายละเอียดมาตรการ" class="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white" />
+              <input type="text" id="cpWiRev" placeholder="เครื่อง / 6M เช่น MC-03 (Machine)" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white" />
+              <input type="text" id="cpAction" required placeholder="รายละเอียดมาตรการแก้ไข" class="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white" />
               <input type="text" id="cpOwner" required placeholder="ผู้รับผิดชอบ" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white" />
               <div class="flex gap-1.5">
                 <input type="date" id="cpDue" required class="w-full px-2 py-2 rounded-lg border border-slate-300 text-xs bg-white" />
@@ -1113,7 +1064,7 @@ input:focus, select:focus, textarea:focus {
                   <tr>
                     <th class="px-3 py-2.5">ID</th>
                     <th class="px-3 py-2.5">ประเภท</th>
-                    <th class="px-3 py-2.5">WI_Rev</th>
+                    <th class="px-3 py-2.5">แหล่งที่มา / 6M</th>
                     <th class="px-3 py-2.5">รายละเอียดมาตรการ</th>
                     <th class="px-3 py-2.5">ผู้รับผิดชอบ</th>
                     <th class="px-3 py-2.5">กำหนดเสร็จ</th>
@@ -1125,42 +1076,25 @@ input:focus, select:focus, textarea:focus {
               </table>
             </div>
           </div>
-        </section>
 
-        <!-- ============================================================= -->
-        <!-- MODULE 5: POST-IMPROVEMENT ENTRY -->
-        <!-- ============================================================= -->
-        <section id="mod-post" class="module-view hidden space-y-6">
+          <!-- Part B: Post-Improvement Entry & Before/After -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <form id="postForm" onsubmit="savePostEntry(event)" class="lg:col-span-5 panel p-5 space-y-3">
               <div class="flex items-center justify-between">
-                <h3 class="text-sm font-bold text-steel-800">บันทึกข้อมูลหลังปรับปรุง (Pilot / 14-Day After)</h3>
+                <div>
+                  <h3 class="text-sm font-bold text-steel-800">บันทึกผลหลังปรับปรุง (ปิดงาน CAPA)</h3>
+                  <p class="text-[11px] text-slate-500">เลือก CAPA ที่แก้เสร็จแล้วกรอกยอดผลิตจริงเพื่อวัดผล</p>
+                </div>
                 <button type="button" onclick="loadDemoPost()" class="text-[11px] font-semibold text-steel-700 hover:underline">โหลดตัวอย่าง</button>
               </div>
               <div class="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">CAPA_ID</label>
-                  <input type="text" id="pCapaId" required value="CAPA-01" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">อ้างอิง CAPA_ID</label>
+                  <select id="pCapaId" required class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs bg-white font-semibold"></select>
                 </div>
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">WI_Rev_Updated</label>
-                  <input type="text" id="pWiRev" required value="WI-CNC-03 Rev.3" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Pilot Start</label>
-                  <input type="date" id="pStart" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Pilot End</label>
-                  <input type="date" id="pEnd" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Machines</label>
-                  <select id="pMachine" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">เครื่องจักร</label>
+                  <select id="pMachine" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs bg-white">
                     <option value="MC-03">MC-03</option>
                     <option value="MC-04">MC-04</option>
                     <option value="MC-01">MC-01</option>
@@ -1168,23 +1102,29 @@ input:focus, select:focus, textarea:focus {
                     <option value="MC-05">MC-05</option>
                   </select>
                 </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Cost (THB)</label>
-                  <input type="number" id="pCost" min="0" value="18500" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">วันเริ่มทดลอง</label>
+                  <input type="date" id="pStart" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">วันสิ้นสุด</label>
+                  <input type="date" id="pEnd" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
                 </div>
               </div>
               <div class="grid grid-cols-3 gap-2">
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Actual Qty</label>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">ยอดผลิต (Actual)</label>
                   <input type="number" id="pActual" min="1" required oninput="previewPostMath()" placeholder="2800" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Scrap Qty</label>
-                  <input type="number" id="pScrap" min="0" required oninput="previewPostMath()" placeholder="24" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs" />
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">งานเสีย (Scrap)</label>
+                  <input type="number" id="pScrap" min="0" required oninput="previewPostMath()" placeholder="22" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs" />
                 </div>
                 <div>
                   <label class="block text-[11px] font-semibold text-slate-600 mb-1">DT (นาที)</label>
-                  <input type="number" id="pDT" min="0" value="95" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs" />
+                  <input type="number" id="pDT" min="0" value="80" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs" />
                 </div>
               </div>
 
@@ -1194,31 +1134,30 @@ input:focus, select:focus, textarea:focus {
                   <div id="livePostRate" class="text-sm font-bold text-steel-800">-</div>
                 </div>
                 <div>
-                  <div class="text-[10px] text-slate-500">&Delta; pp vs Base</div>
+                  <div class="text-[10px] text-slate-500">&Delta; เทียบเดิม</div>
                   <div id="liveDeltaPp" class="text-sm font-bold text-emerald-700">-</div>
                 </div>
                 <div>
-                  <div class="text-[10px] text-slate-500">% Reduction</div>
+                  <div class="text-[10px] text-slate-500">ลดลง (%)</div>
                   <div id="livePctRed" class="text-sm font-bold text-emerald-700">-</div>
                 </div>
               </div>
 
               <div class="space-y-1.5 text-xs bg-slate-50 p-3 rounded-xl border border-slate-200">
-                <div class="font-semibold text-steel-800 mb-1">Closure Gate Checklist</div>
+                <div class="font-semibold text-steel-800 mb-1">เกณฑ์ปิดงาน (Closure Gate)</div>
                 <label class="flex items-center gap-2"><input type="checkbox" id="gateScrap" class="rounded accent-emerald-600" /> Scrap Rate ผ่านเป้า (&le; 1.20%)</label>
-                <label class="flex items-center gap-2"><input type="checkbox" id="gateWi" class="rounded accent-emerald-600" /> WI ฉบับอัปเดตถูกแจกจ่าย/เทรนครบ</label>
-                <label class="flex items-center gap-2"><input type="checkbox" id="gateSign" class="rounded accent-emerald-600" /> QA &amp; IE Sign-off (ยืนยันไม่เกิดซ้ำ)</label>
+                <label class="flex items-center gap-2"><input type="checkbox" id="gateSign" class="rounded accent-emerald-600" /> ยืนยันหน้างานแล้ว (ปิดสถานะ CAPA เป็น Closed อัตโนมัติ)</label>
               </div>
 
-              <input type="text" id="pSignoff" required placeholder="QA &amp; IE Sign-off เช่น สมชาย (IE) / นิดา (QA)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
-              <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2.5 rounded-xl transition">บันทึกผลหลังปรับปรุง</button>
+              <input type="text" id="pSignoff" required placeholder="ผู้ตรวจรับผล เช่น สมชาย (IE) / นิดา (QA)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+              <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2.5 rounded-xl transition">บันทึกผลและปิดงาน CAPA</button>
             </form>
 
             <div class="lg:col-span-7 panel p-5 flex flex-col">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div>
-                  <h4 class="text-sm font-bold text-steel-800">Before vs. After Comparison (Scrap Rate %)</h4>
-                  <p class="text-xs text-slate-500">เปรียบเทียบ Baseline 14 วัน กับข้อมูลหลังปรับปรุงรายเครื่องจักร</p>
+                  <h4 class="text-sm font-bold text-steel-800">เปรียบเทียบ Before vs. After (Scrap Rate %)</h4>
+                  <p class="text-xs text-slate-500">เทียบข้อมูลก่อนแก้ (สีแดง) กับหลังแก้ (สีเขียว)</p>
                 </div>
                 <div id="postSummaryPill" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700">ยังไม่มีข้อมูล</div>
               </div>
@@ -1228,13 +1167,11 @@ input:focus, select:focus, textarea:focus {
                   <thead class="bg-slate-100 text-slate-700 font-semibold">
                     <tr>
                       <th class="px-3 py-2">CAPA</th>
-                      <th class="px-3 py-2">Machine</th>
-                      <th class="px-3 py-2">WI_Rev</th>
+                      <th class="px-3 py-2">เครื่อง</th>
                       <th class="px-3 py-2 text-right">Scrap %</th>
                       <th class="px-3 py-2 text-right">&Delta; pp</th>
-                      <th class="px-3 py-2 text-right">Cost (฿)</th>
-                      <th class="px-3 py-2">Gate</th>
-                      <th class="px-3 py-2">Sign-off</th>
+                      <th class="px-3 py-2">เกณฑ์ปิดงาน</th>
+                      <th class="px-3 py-2">ผู้ตรวจรับ</th>
                     </tr>
                   </thead>
                   <tbody id="postTableBody" class="divide-y divide-slate-100"></tbody>
@@ -1315,38 +1252,6 @@ input:focus, select:focus, textarea:focus {
       { key: 'Environment', th: 'สภาพแวดล้อม (Env.)', icon: 'thermometer', defaultWeight: 8, note: 'Ambient Temp, Chiller airflow และฝุ่นสะสมบริเวณจุดระบายความร้อนของสายการผลิต' }
     ];
 
-    const DEFAULT_WI_AUDITS = {
-      'WI-CNC-03': [
-        { dim: 'Completeness', score: 2, status: 'ขาด Stop Criteria', gap: 'ไม่ระบุเกณฑ์หยุดเครื่องเมื่อ Coolant > 27°C' },
-        { dim: 'Sequence & Ergonomics', score: 3, status: 'พอใช้', gap: 'จุดวัด OD อยู่คนละฝั่งกับแผงชดเชย Offset' },
-        { dim: 'Visual / Poka-Yoke', score: 2, status: 'ขาดภาพอ้างอิง', gap: 'ไม่มีรูป Datum และจุดเช็ก Sensor Alarm' },
-        { dim: 'Tool & Sensor Check', score: 2, status: 'ไม่ครบถี่', gap: 'ไม่ระบุรอบล้างไส้กรอง Chiller รายสัปดาห์' },
-        { dim: 'Version Control', score: 3, status: 'ต้องตรวจบอร์ด', gap: 'พบ Rev. เก่าแขวนคู่กับ Rev.2 บนเครื่อง' }
-      ],
-      'WI-CNC-04': [
-        { dim: 'Completeness', score: 3, status: 'บางส่วน', gap: 'ไม่มีเกณฑ์ตรวจ Runout หลังเปลี่ยน Holder' },
-        { dim: 'Sequence & Ergonomics', score: 4, status: 'ดี', gap: 'ลำดับการตั้งศูนย์สอดคล้องกับหน้างาน' },
-        { dim: 'Visual / Poka-Yoke', score: 3, status: 'พอใช้', gap: 'ควรเพิ่มภาพตัวอย่างขอบ Burr ที่ Reject' },
-        { dim: 'Tool & Sensor Check', score: 2, status: 'ขาดเกณฑ์', gap: 'ไม่กำหนด % Tool Life สูงสุดก่อนเปลี่ยน' },
-        { dim: 'Version Control', score: 4, status: 'ตรงระบบ', gap: 'เลข Rev. ตรงกันแต่ขาดวันทบทวน' }
-      ],
-      'WI-LOT-ST41': [
-        { dim: 'Completeness', score: 2, status: 'ขาด Sampling', gap: 'ตรวจเฉพาะใบ Cert ไม่สุ่มวัด Steel Bar' },
-        { dim: 'Sequence & Ergonomics', score: 3, status: 'พอใช้', gap: 'การย้าย Lot เข้าจุดพักยังรอ Forklift นาน' },
-        { dim: 'Visual / Poka-Yoke', score: 2, status: 'ไม่มี Tag แยก', gap: 'สี Tag แยก Lot ไม่ชัดเจนในกะดึก' },
-        { dim: 'Tool & Sensor Check', score: 3, status: 'พอใช้', gap: 'ขาดบันทึกค่าความแข็งก่อนปล่อย Lot' },
-        { dim: 'Version Control', score: 3, status: 'รออัปเดต', gap: 'ต้องเพิ่มหัวข้อ Handover Checklist' }
-      ]
-    };
-
-    const IE_TOOLS_DATA = [
-      { group: 'Thermal / Drift', tool: 'Pareto, Stratification & Gage R&R', impact: 'High', effort: 'Medium', desc: 'แยก Variation ของเครื่องมือวัด (Gage R&R) และจัดกลุ่มตาม Lot/Shift ก่อนตีความ Drift ของ MC-03 และ MC-04' },
-      { group: 'Thermal / Drift', tool: 'SPC / Control Chart (Xbar-R)', impact: 'High', effort: 'Medium', desc: 'ตั้ง Control Limit ของ Coolant Temp และมิติสำคัญเพื่อตรวจจับ Trend ก่อนเกิด Scrap เกิน 1.20%' },
-      { group: 'Shift Gap', tool: 'Standard Work & Gemba Walk', impact: 'High', effort: 'Low', desc: 'ทำ Shift Handover Checklist บังคับส่งมอบค่า Offset, สภาพ Insert และความถี่สุ่มวัดระหว่าง Shift A กับ Shift B' },
-      { group: 'Material Lot', tool: 'Poka-Yoke & Incoming Sampling', impact: 'High', effort: 'Medium', desc: 'แยก Lot/Supplier Tag ให้ชัดเจน กำหนด Incoming Sampling และเพิ่ม Bar-end cut-off margin ลด Burr_Edge' },
-      { group: 'Changeover / DT', tool: 'SMED & Yamazumi Chart', impact: 'Medium', effort: 'Medium', desc: 'ย้ายงานเตรียม Tool/Gage/Lot ออกนอกเวลาหยุดเครื่อง (External Setup) ลด Minor Stop และ Sensor_Alarm' }
-    ];
-
     const DEFAULT_RCA = [
       {
         id: 'r-1', issue: 'MC-03 OD_Oversize & Surface_Roughness', factor: 'Machine', type: 'Hypothesis (รอตรวจ Gemba)',
@@ -1372,6 +1277,7 @@ input:focus, select:focus, textarea:focus {
       weights: 'ie_suite_weights_v1',
       w41h: 'ie_suite_w41h_v1',
       causes: 'ie_suite_fishbone_causes_v1',
+      triage: 'ie_suite_triage_v1',
       auth: 'ie_suite_auth_v1'
     };
 
@@ -1413,18 +1319,43 @@ input:focus, select:focus, textarea:focus {
       howMuch: 'Scrap Rate สูงกว่า 1.20% พร้อม Downtime สะสมจาก Sensor_Alarm และ Tool Change'
     };
 
+    function safeLSGet(key, fallback) {
+      try {
+        const v = localStorage.getItem(key);
+        return v ? JSON.parse(v) : fallback;
+      } catch (_e) { return fallback; }
+    }
+    function safeLSSet(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (_e) {}
+    }
+    function safeSSGet(key) {
+      try { return sessionStorage.getItem(key); } catch (_e) { return window.__authFallback || null; }
+    }
+    function safeSSSet(key, val) {
+      window.__authFallback = val;
+      try { sessionStorage.setItem(key, val); } catch (_e) {}
+    }
+    function safeSSRemove(key) {
+      window.__authFallback = null;
+      try { sessionStorage.removeItem(key); } catch (_e) {}
+    }
+
     let state = {
       modeLabel: 'Baseline 14d',
       dataset: [...DATASETS.baseline],
       rcaMode: 'fast',
       insights: [],
+      topAnalysis: null,
+      aiApproval: 'pending',
+      aiEditing: false,
       activeFactor: 'Man',
-      weights: JSON.parse(localStorage.getItem(KEYS.weights)) || { ...DEFAULT_WEIGHTS },
-      w41h: JSON.parse(localStorage.getItem(KEYS.w41h)) || { ...DEFAULT_W41H },
-      causes: JSON.parse(localStorage.getItem(KEYS.causes)) || JSON.parse(JSON.stringify(DEFAULT_FISHBONE_CAUSES)),
-      rca: JSON.parse(localStorage.getItem(KEYS.rca)) || DEFAULT_RCA,
-      capa: JSON.parse(localStorage.getItem(KEYS.capa)) || DEFAULT_CAPA,
-      post: JSON.parse(localStorage.getItem(KEYS.post)) || []
+      weights: safeLSGet(KEYS.weights, { ...DEFAULT_WEIGHTS }),
+      w41h: safeLSGet(KEYS.w41h, { ...DEFAULT_W41H }),
+      causes: safeLSGet(KEYS.causes, JSON.parse(JSON.stringify(DEFAULT_FISHBONE_CAUSES))),
+      rca: safeLSGet(KEYS.rca, DEFAULT_RCA),
+      capa: safeLSGet(KEYS.capa, DEFAULT_CAPA),
+      post: safeLSGet(KEYS.post, []),
+      triage: safeLSGet(KEYS.triage, [false, false, false, false])
     };
 
     let charts = {};
@@ -1440,16 +1371,17 @@ input:focus, select:focus, textarea:focus {
     }
 
     function persist() {
-      localStorage.setItem(KEYS.rca, JSON.stringify(state.rca));
-      localStorage.setItem(KEYS.capa, JSON.stringify(state.capa));
-      localStorage.setItem(KEYS.post, JSON.stringify(state.post));
-      localStorage.setItem(KEYS.weights, JSON.stringify(state.weights));
-      localStorage.setItem(KEYS.w41h, JSON.stringify(state.w41h));
-      localStorage.setItem(KEYS.causes, JSON.stringify(state.causes));
+      safeLSSet(KEYS.rca, state.rca);
+      safeLSSet(KEYS.capa, state.capa);
+      safeLSSet(KEYS.post, state.post);
+      safeLSSet(KEYS.weights, state.weights);
+      safeLSSet(KEYS.w41h, state.w41h);
+      safeLSSet(KEYS.causes, state.causes);
+      safeLSSet(KEYS.triage, state.triage);
     }
 
     function applyAuthUI() {
-      const raw = sessionStorage.getItem(KEYS.auth);
+      const raw = safeSSGet(KEYS.auth);
       const loginEl = document.getElementById('loginScreen');
       const badgeEl = document.getElementById('userBadgeName');
       if (!raw) {
@@ -1468,22 +1400,25 @@ input:focus, select:focus, textarea:focus {
     }
 
     function handleLogin(e) {
-      e.preventDefault();
-      const username = document.getElementById('loginUser').value.trim();
-      const password = document.getElementById('loginPass').value;
-      const role = document.getElementById('loginRole').value;
-      if (!username || !password) {
-        toast('กรุณากรอกชื่อผู้ใช้และรหัสผ่าน', 'warn');
-        return;
+      if (e && e.preventDefault) e.preventDefault();
+      const username = (document.getElementById('loginUser')?.value || '').trim() || 'ie_engineer';
+      const password = document.getElementById('loginPass')?.value || '';
+      const role = document.getElementById('loginRole')?.value || 'IE Engineer';
+      if (!password) {
+        toast('กรุณากรอกรหัสผ่าน', 'warn');
+        return false;
       }
-      sessionStorage.setItem(KEYS.auth, JSON.stringify({ username, role, loginAt: new Date().toISOString() }));
+      safeSSSet(KEYS.auth, JSON.stringify({ username, role, loginAt: new Date().toISOString() }));
+      const loginEl = document.getElementById('loginScreen');
+      if (loginEl) loginEl.classList.add('hidden');
       applyAuthUI();
       safeCreateIcons();
       toast(`ยินดีต้อนรับ ${username} (${role})`, 'success');
+      return false;
     }
 
     function handleLogout() {
-      sessionStorage.removeItem(KEYS.auth);
+      safeSSRemove(KEYS.auth);
       applyAuthUI();
       toast('ออกจากระบบเรียบร้อย', 'info');
     }
@@ -1534,10 +1469,9 @@ input:focus, select:focus, textarea:focus {
     // 3. NAVIGATION
     // =====================================================================
     const MOD_META = {
-      intake: { t: 'Intake & Overview', s: 'นำเข้าข้อมูล Excel/CSV/จำลองการผลิต ตรวจความครบถ้วน และวิเคราะห์ Baseline' },
-      rca: { t: '4W1H & Fishbone', s: 'กรอบ 4W1H (อัปเดตอัตโนมัติจากไฟล์), แผนภาพก้างปลา 6 ปัจจัย และ 5-Why พร้อมหลักฐาน' },
-      tools: { t: 'IE Tools & CAPA', s: 'จับคู่เครื่องมือ IE ตามกลุ่มความสูญเสีย และติดตาม Containment/Corrective/Preventive' },
-      post: { t: 'Post-Improvement Entry', s: 'บันทึกผลหลังปรับปรุง เทียบ Before/After และตรวจ Closure Gate' }
+      intake: { t: '1. นำเข้าข้อมูล & ภาพรวม', s: 'นำเข้าไฟล์ Excel/CSV และดูยอดผลิต/ของเสียรายเครื่องจักร' },
+      rca: { t: '2. วิเคราะห์สาเหตุ (RCA)', s: 'ผลวิเคราะห์อันดับ 1 (AI), 4W1H, ก้างปลา 6M และลำดับลงหน้างาน 4 ขั้น' },
+      tools: { t: '3. CAPA & วัดผลหลังแก้', s: 'ติดตามมาตรการแก้ไขจากหน้า RCA และบันทึกผลหลังปรับปรุง (Before vs After)' }
     };
 
     function switchMod(id) {
@@ -1634,51 +1568,101 @@ input:focus, select:focus, textarea:focus {
         howMuch: `ยอดผลิตรวม ${total.toLocaleString()} ชิ้น | เสีย ${scrap.toLocaleString()} ชิ้น (${rate.toFixed(2)}%) | Downtime ${dt.toLocaleString()} นาที`
       };
 
-      // Data-Driven Pareto 80/20 Insights & 6M Weight Suggestions
-      const insights = [];
+      // Top #1 Highest Defect & Machine AI Analysis
+      const sortedDefs = Object.entries(defCounts).sort((a, b) => b[1] - a[1]);
+      const topDef = sortedDefs[0];
       const worstM = Object.entries(mStats)
-        .map(([m, v]) => ({ m, pct: v.a ? (v.s / v.a) * 100 : 0, s: v.s }))
+        .map(([m, v]) => ({ m, pct: v.a ? (v.s / v.a) * 100 : 0, s: v.s, a: v.a }))
         .sort((a, b) => b.pct - a.pct)[0];
       const hotRows = rows.filter(r => r.coolant > 27);
       const hotScrap = hotRows.reduce((s, r) => s + r.scrap, 0);
       const hotShare = scrap ? (hotScrap / scrap) * 100 : 0;
 
-      if (worstM && worstM.pct > TARGET_SCRAP) {
-        insights.push({
-          title: `เครื่อง ${worstM.m} วิกฤต (${worstM.pct.toFixed(2)}%)`,
-          factor: hotShare > 25 ? 'Machine' : 'Method',
-          evidence: `${worstM.m} เสีย ${worstM.s} ชิ้น | Coolant > 27°C คิดเป็น ${hotShare.toFixed(0)}% ของของเสียรวม`,
-          action: `ตรวจระบบระบายความร้อน/Chiller และพารามิเตอร์ตัดเฉือนของ ${worstM.m}`
-        });
+      const defShare = (topDef && scrap) ? ((topDef[1] / scrap) * 100).toFixed(1) : '0.0';
+      let likelyFactor = 'Machine';
+      let likelyCause = `เครื่อง ${worstM ? worstM.m : '-'} มีอุณหภูมิ Coolant > 27°C คิดเป็น ${hotShare.toFixed(0)}% ของของเสียรวม ทำให้เกิดปัญหา ${topDef ? topDef[0] : '-'}`;
+      let proposedAction = `ตรวจสอบและล้างระบบระบายความร้อน Chiller ของ ${worstM ? worstM.m : 'เครื่องหลัก'} พร้อมตรวจพารามิเตอร์ตัดเฉือน`;
+      if (topDef && (topDef[0] === 'Burr_Edge' || topDef[0] === 'Length_Short')) {
+        likelyFactor = 'Material';
+        proposedAction = `ตรวจ Incoming Sampling และความแข็ง/ขนาดของวัตถุดิบ รวมถึงปรับรอบเปลี่ยน Insert`;
       }
-      if (Math.abs(rB - rA) > 0.3) {
-        const worseShift = rB > rA ? 'Shift B' : 'Shift A';
-        insights.push({
-          title: `ช่องว่างระหว่างกะ (${worseShift} สูงกว่า)`,
-          factor: 'Man',
-          evidence: `Shift A: ${rA.toFixed(2)}% vs Shift B: ${rB.toFixed(2)}% (ต่าง ${Math.abs(rB - rA).toFixed(2)} pp)`,
-          action: `ทำ Shift Handover Checklist ส่งมอบค่า Offset และความถี่สุ่มวัดระหว่างกะ`
-        });
-      }
-      const lotStats = {};
-      rows.forEach(r => {
-        if (!lotStats[r.lot]) lotStats[r.lot] = { a: 0, s: 0 };
-        lotStats[r.lot].a += r.actual;
-        lotStats[r.lot].s += r.scrap;
-      });
-      const worstLot = Object.entries(lotStats)
-        .map(([l, v]) => ({ l, pct: v.a ? (v.s / v.a) * 100 : 0, s: v.s }))
-        .sort((a, b) => b.pct - a.pct)[0];
-      if (worstLot && worstLot.pct > TARGET_SCRAP) {
-        insights.push({
-          title: `วัตถุดิบ ${worstLot.l} (${worstLot.pct.toFixed(2)}%)`,
-          factor: 'Material',
-          evidence: `${worstLot.l} เสีย ${worstLot.s} ชิ้น (สัมพันธ์กับ Burr_Edge / Length_Short)`,
-          action: `เพิ่ม Incoming Sampling และตรวจ Hardness/ขนาดบาร์เหล็ก ${worstLot.l}`
-        });
-      }
-      state.insights = insights;
+
+      state.topAnalysis = topDef ? {
+        defect: topDef[0],
+        defectQty: topDef[1],
+        defectShare: defShare,
+        machine: worstM ? worstM.m : '-',
+        machinePct: worstM ? worstM.pct.toFixed(2) : '0.00',
+        factor: likelyFactor,
+        cause: likelyCause,
+        action: proposedAction
+      } : null;
+      state.aiApproval = 'pending';
+      state.aiEditing = false;
+      state.insights = [];
       persist();
+    }
+
+    function toggleAiEdit(editing) {
+      state.aiEditing = editing;
+      renderRCA();
+    }
+
+    function saveAiEdit(e) {
+      e.preventDefault();
+      if (!state.topAnalysis) return;
+      state.topAnalysis.factor = document.getElementById('aiEditFactor').value;
+      state.topAnalysis.cause = document.getElementById('aiEditCause').value.trim();
+      state.topAnalysis.action = document.getElementById('aiEditAction').value.trim();
+      state.aiEditing = false;
+      persist();
+      renderRCA();
+      toast('ปรับแก้ไขผลวิเคราะห์เรียบร้อย กดอนุมัติเพื่อส่งเข้า CAPA ได้เลย');
+    }
+
+    function approveTopAiAnalysis() {
+      if (!state.topAnalysis) return;
+      state.aiApproval = 'approved';
+      const t = state.topAnalysis;
+      const engineer = document.getElementById('userBadgeName')?.textContent || 'IE Engineer';
+      state.rca.unshift({
+        id: 'r-' + Date.now(),
+        issue: `[อันดับ 1] ${t.defect} ที่ ${t.machine} (${t.defectQty} ชิ้น / ${t.defectShare}%)`,
+        factor: t.factor,
+        status: 'Confirmed',
+        verifiedBy: engineer,
+        verifiedAt: new Date().toLocaleString('th-TH'),
+        evidence: t.cause,
+        w1: t.cause,
+        w2: '', w3: '', w4: '', w5: ''
+      });
+      const nextId = `CAPA-${String(state.capa.length + 1).padStart(2, '0')}`;
+      state.capa.unshift({
+        id: nextId,
+        type: 'Corrective',
+        wiRev: `${t.factor} (AI Approved)`,
+        action: `[${t.defect} @ ${t.machine}] ${t.action}`,
+        owner: engineer,
+        due: new Date().toISOString().slice(0, 10),
+        status: 'Open'
+      });
+      persist();
+      renderRCA();
+      renderCAPA();
+      toast(`อนุมัติผลวิเคราะห์อันดับ 1 และส่งเข้า ${nextId} แล้ว`);
+    }
+
+    function rejectTopAiAnalysis() {
+      if (!state.topAnalysis) return;
+      state.aiApproval = 'rejected';
+      const t = state.topAnalysis;
+      document.getElementById('rcaIssue').value = `[แก้ไขเอง] ${t.defect} ที่ ${t.machine}`;
+      document.getElementById('rcaFactor').value = t.factor;
+      document.getElementById('rcaEvidence').value = `ยอดเสีย ${t.defectQty} ชิ้น (${t.defectShare}%)`;
+      document.getElementById('rcaStatus').value = 'Confirmed';
+      renderRCA();
+      document.getElementById('rcaIssue').focus();
+      toast('ไม่อนุมัติผล AI — กรุณาระบุสาเหตุและหลักฐานเองด้านล่าง', 'warn');
     }
 
     function setRcaMode(mode) {
@@ -1726,27 +1710,28 @@ input:focus, select:focus, textarea:focus {
       toast('ดึงประเด็นวิกฤตเข้าฟอร์ม 5-Why แล้ว', 'info');
     }
 
-    function sendFormToCapa() {
-      const issue = document.getElementById('rcaIssue').value.trim();
-      const factor = document.getElementById('rcaFactor').value;
-      const evidence = document.getElementById('rcaEvidence').value.trim();
-      if (!issue) {
-        toast('กรุณากรอกประเด็นปัญหาก่อนส่งเข้า CAPA', 'warn');
+    function sendRcaItemToCapa(id) {
+      const r = state.rca.find(x => x.id === id);
+      if (!r) return;
+      if (r.status === 'Rejected') {
+        toast('รายการนี้ถูกปฏิเสธ (Rejected) กรุณาเปลี่ยนสถานะก่อนส่งเข้า CAPA', 'warn');
         return;
       }
       const nextId = `CAPA-${String(state.capa.length + 1).padStart(2, '0')}`;
       state.capa.unshift({
         id: nextId,
         type: 'Corrective',
-        wiRev: factor,
-        action: `${issue}${evidence ? ` (Evidence: ${evidence})` : ''}`,
-        owner: document.getElementById('rcaVerifiedBy').value.trim() || 'IE Engineer',
+        wiRev: `${r.factor} (จาก RCA)`,
+        action: `${r.issue}${r.evidence ? ` (หลักฐาน: ${r.evidence})` : ''}`,
+        owner: r.verifiedBy || document.getElementById('userBadgeName')?.textContent || 'IE Engineer',
         due: new Date().toISOString().slice(0, 10),
         status: 'Open'
       });
+      r.sentToCapa = nextId;
       persist();
+      renderRCA();
       renderCAPA();
-      toast(`สร้าง ${nextId} จาก Fast-Track RCA เรียบร้อย`);
+      toast(`สร้าง ${nextId} จากรายการ RCA เรียบร้อย`);
     }
 
     function loadSimulationMode(mode) {
@@ -1950,7 +1935,8 @@ input:focus, select:focus, textarea:focus {
         howMuch: document.getElementById('w4HowMuch').value.trim()
       };
       persist();
-      toast('บันทึกข้อมูล 4W1H เรียบร้อย');
+      renderGembaTriage();
+      toast('บันทึกข้อมูล 4W1H และอัปเดตเป้าการตรวจแล้ว');
     }
 
     function selectFishbone(factor) {
@@ -2063,61 +2049,174 @@ input:focus, select:focus, textarea:focus {
       });
     }
 
-    function renderRCA() {
-      hydrateW41hInputs();
-      if (!state.insights || !state.insights.length) autoPopulateRcaFromDataset(state.dataset);
-      const insGrid = document.getElementById('autoInsightsGrid');
-      if (insGrid) {
-        insGrid.innerHTML = state.insights.length ? state.insights.map((ins, idx) => `
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-2.5">
-            <div class="space-y-1">
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-steel-800 text-white">${ins.factor}</span>
-                <span class="text-[10px] font-semibold text-rose-600">Top Finding #${idx + 1}</span>
+    const GEMBA_TRIAGE_STEPS = [
+      { step: 1, factor: 'Measurement', wKey: 'what', wLabel: 'เป้าวัด (What)', title: '1. ตรวจการวัด (Measurement)', time: '5–10 นาที', desc: 'เช็ก Zero-point เครื่องมือวัดและวิธีวัดให้ตรงกัน กันข้อมูลหลอก' },
+      { step: 2, factor: 'Man', wKey: 'when', wLabel: 'ช่วง/กะ (When)', title: '2. ตรวจคนและวิธี (Man & Method)', time: '15–30 นาที', desc: 'เทียบหน้างานกะดี vs กะเสีย (Offset, รอบเปลี่ยน Insert) โดยไม่ต้องหยุดเครื่อง' },
+      { step: 3, factor: 'Material', wKey: 'who', wLabel: 'ผู้ตรวจ/ล็อต (Who)', title: '3. ตรวจวัตถุดิบ (Material)', time: '30 นาที', desc: 'สลับ Lot ที่สงสัยไปรันเครื่องปกติ (A/B Test) เพื่อแยกให้ขาดว่าเสียที่เหล็กหรือเครื่อง' },
+      { step: 4, factor: 'Machine', wKey: 'where', wLabel: 'เครื่องเป้าหมาย (Where)', title: '4. ตรวจเครื่องจักร (Machine & Env.)', time: 'หยุดเครื่อง/PM', desc: 'เมื่อ 3 ข้อแรกปกติ ค่อยหยุดเครื่องตรวจ Chiller, Coolant (>27°C), Spindle Runout' }
+    ];
+
+    function sendTriageStepToRca(idx) {
+      const s = GEMBA_TRIAGE_STEPS[idx];
+      if (!s) return;
+      const w = state.w41h || DEFAULT_W41H;
+      const hint = w[s.wKey] || '-';
+      if (!Array.isArray(state.triage) || state.triage.length !== 4) state.triage = [false, false, false, false];
+      state.triage[idx] = true;
+      persist();
+      renderGembaTriage();
+
+      document.getElementById('rcaFactor').value = s.factor;
+      document.getElementById('rcaIssue').value = `[Gemba ขั้น ${s.step}: ${s.factor}] ${w.what ? w.what.slice(0, 60) : s.title}`;
+      document.getElementById('rcaEvidence').value = `ตรวจหน้างานขั้นที่ ${s.step} (${s.wLabel}: ${hint})`;
+      document.getElementById('rcaStatus').value = 'Confirmed';
+      document.getElementById('rcaIssue').focus();
+      toast(`ดึงข้อมูลจาก 4W1H (${s.wLabel}) ลงฟอร์ม RCA แล้ว`, 'info');
+    }
+
+    function toggleTriageStep(idx) {
+      if (!Array.isArray(state.triage) || state.triage.length !== 4) {
+        state.triage = [false, false, false, false];
+      }
+      state.triage[idx] = !state.triage[idx];
+      persist();
+      renderGembaTriage();
+    }
+
+    function renderGembaTriage() {
+      const grid = document.getElementById('gembaTriageGrid');
+      const badge = document.getElementById('triageProgressBadge');
+      if (!grid) return;
+      const w = state.w41h || DEFAULT_W41H;
+      const doneCount = (state.triage || []).filter(Boolean).length;
+      if (badge) {
+        badge.textContent = `ตรวจแล้ว ${doneCount} / 4 ขั้น`;
+        badge.className = `text-xs font-semibold px-3 py-1 rounded-full ${doneCount === 4 ? 'bg-emerald-100 text-emerald-800' : 'bg-steel-100 text-steel-800'}`;
+      }
+      grid.innerHTML = GEMBA_TRIAGE_STEPS.map((s, idx) => {
+        const checked = !!(state.triage && state.triage[idx]);
+        const hintVal = w[s.wKey] || '-';
+        return `
+          <div class="p-3 rounded-xl border transition flex flex-col justify-between gap-2.5 ${checked ? 'border-emerald-200 bg-emerald-50' : 'border-slate-200 bg-slate-50'}">
+            <div class="space-y-1.5">
+              <label class="cursor-pointer flex items-center justify-between gap-1">
+                <span class="font-bold text-steel-900">${s.title}</span>
+                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTriageStep(${idx})" class="accent-emerald-600" />
+              </label>
+              <p class="text-[11px] text-slate-600 leading-snug">${s.desc}</p>
+              <div class="p-2 rounded-lg bg-white border border-slate-200 text-[11px]">
+                <span class="font-semibold text-steel-800">${s.wLabel}:</span>
+                <span class="text-slate-700">${escapeXml(hintVal)}</span>
               </div>
-              <h4 class="text-xs font-bold text-steel-900">${escapeXml(ins.title)}</h4>
-              <p class="text-[11px] text-slate-600">${escapeXml(ins.evidence)}</p>
             </div>
-            <div class="flex gap-1.5 pt-1">
-              <button type="button" onclick="fastTrackInsightToCapa(${idx})" class="flex-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold">ส่งเข้า CAPA ทันที</button>
-              <button type="button" onclick="openInsightInFiveWhy(${idx})" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-[11px] font-semibold">เจาะ 5-Why</button>
+            <div class="flex items-center justify-between gap-1.5 pt-1">
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600">${s.time}</span>
+              <button type="button" onclick="sendTriageStepToRca(${idx})" class="px-2.5 py-1 rounded-lg bg-steel-800 hover:bg-steel-700 text-white text-[10px] font-semibold transition">
+                พบสาเหตุ &rarr; RCA
+              </button>
             </div>
           </div>
-        `).join('') : '<p class="text-xs text-slate-500">ไม่พบความผิดปกติที่เกินเป้าหมาย 1.20%</p>';
+        `;
+      }).join('');
+    }
+
+    function renderRCA() {
+      hydrateW41hInputs();
+      renderGembaTriage();
+      if (!state.topAnalysis) autoPopulateRcaFromDataset(state.dataset);
+
+      const badgeEl = document.getElementById('aiApprovalBadge');
+      if (badgeEl) {
+        if (state.aiApproval === 'approved') {
+          badgeEl.textContent = 'อนุมัติแล้ว (ส่งเข้า CAPA แล้ว)';
+          badgeEl.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800';
+        } else if (state.aiApproval === 'rejected') {
+          badgeEl.textContent = 'ไม่อนุมัติ (กำลังแก้ไขเอง)';
+          badgeEl.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-rose-100 text-rose-800';
+        } else {
+          badgeEl.textContent = 'รออนุมัติจากวิศวกร';
+          badgeEl.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-800';
+        }
       }
-      const totalW = Object.values(state.weights).reduce((a, b) => a + Number(b || 0), 0) || 1;
-      const machineShare = (Number(state.weights.Machine || 0) / totalW) * 100;
-      const alertEl = document.getElementById('machineDominanceAlert');
-      if (machineShare >= 75) {
-        alertEl.textContent = `เตือน Bias: Machine สูงถึง ${machineShare.toFixed(0)}% (ควรตรวจ 5 ปัจจัยอื่นด้วย)`;
-        alertEl.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-rose-100 text-rose-800';
-      } else {
-        alertEl.textContent = `Multi-Factor Active (Machine ${machineShare.toFixed(0)}% / อื่นๆ ${(100 - machineShare).toFixed(0)}%)`;
-        alertEl.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800';
+
+      const heroEl = document.getElementById('topDefectHeroBox');
+      if (heroEl && state.topAnalysis) {
+        const t = state.topAnalysis;
+        if (state.aiEditing) {
+          heroEl.innerHTML = `
+            <form onsubmit="saveAiEdit(event)" class="space-y-2.5 text-xs">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-600 text-white">ของเสียอันดับ 1: ${escapeXml(t.defect)}</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-steel-800 text-white">เครื่องสูงสุด: ${escapeXml(t.machine)} (${t.machinePct}%)</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">หมวดก้างปลา (6M)</label>
+                  <select id="aiEditFactor" class="w-full px-2.5 py-1.5 text-xs">
+                    ${['Man','Machine','Material','Method','Measurement','Environment'].map(m => `<option value="${m}" ${t.factor===m?'selected':''}>${m}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="md:col-span-2">
+                  <label class="block font-semibold text-slate-700 mb-1">สาเหตุที่วิเคราะห์</label>
+                  <input id="aiEditCause" type="text" required value="${escapeXml(t.cause)}" class="w-full px-2.5 py-1.5 text-xs" />
+                </div>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">แนวทางแก้ไขแนะนำ</label>
+                <input id="aiEditAction" type="text" required value="${escapeXml(t.action)}" class="w-full px-2.5 py-1.5 text-xs" />
+              </div>
+              <div class="flex gap-2">
+                <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-steel-800 hover:bg-steel-700 text-white font-semibold">บันทึกการแก้ไข</button>
+                <button type="button" onclick="toggleAiEdit(false)" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700">ยกเลิก</button>
+              </div>
+            </form>
+          `;
+        } else {
+          heroEl.innerHTML = `
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-600 text-white">ของเสียอันดับ 1: ${escapeXml(t.defect)}</span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-steel-800 text-white">เครื่องสูงสุด: ${escapeXml(t.machine)} (${t.machinePct}%)</span>
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-steel-100 text-steel-800">หมวด 6M: ${escapeXml(t.factor)}</span>
+                </div>
+                <p class="text-xs font-bold text-steel-900">จำนวน ${t.defectQty.toLocaleString()} ชิ้น (${t.defectShare}% ของของเสียทั้งหมด)</p>
+                <p class="text-xs text-slate-700"><strong>สาเหตุ:</strong> ${escapeXml(t.cause)}</p>
+                <p class="text-xs text-emerald-800"><strong>แนวทางแก้ไข:</strong> ${escapeXml(t.action)}</p>
+              </div>
+              <div class="flex flex-wrap gap-2 shrink-0">
+                <button type="button" onclick="approveTopAiAnalysis()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+                  ✓ อนุมัติ &rarr; ส่ง CAPA
+                </button>
+                <button type="button" onclick="toggleAiEdit(true)" class="px-3.5 py-2 rounded-xl border border-steel-700 bg-white hover:bg-steel-100 text-steel-800 text-xs font-semibold transition">
+                  ✎ ปรับแก้ไข
+                </button>
+                <button type="button" onclick="rejectTopAiAnalysis()" class="px-3.5 py-2 rounded-xl border border-rose-300 bg-white hover:bg-rose-50 text-rose-700 text-xs font-semibold transition">
+                  ✕ ไม่อนุมัติ
+                </button>
+              </div>
+            </div>
+          `;
+        }
       }
 
       M41H_CARDS.forEach(c => {
-        const pct = ((Number(state.weights[c.key] || 0) / totalW) * 100).toFixed(0);
         const lbl = document.getElementById(`svgLbl${c.key}`);
-        if (lbl) lbl.textContent = `${c.key} (${pct}%)`;
+        if (lbl) lbl.textContent = c.key;
       });
 
       renderFishboneSubCausesSvg();
 
       document.getElementById('fishboneWeightsGrid').innerHTML = M41H_CARDS.map(c => {
         const active = state.activeFactor === c.key;
-        const w = Number(state.weights[c.key] || 0);
-        const pct = ((w / totalW) * 100).toFixed(0);
-        return `<div onclick="selectFishbone('${c.key}')" class="cursor-pointer p-3 rounded-xl border transition ${active ? 'border-steel-700 bg-steel-100 ring-2 ring-steel-700/25' : 'border-slate-200 bg-white hover:border-slate-300'}">
-          <div class="flex items-center justify-between mb-1">
+        const count = (state.causes[c.key] || []).length;
+        return `<button type="button" onclick="selectFishbone('${c.key}')" class="text-left p-2.5 rounded-xl border transition ${active ? 'border-steel-700 bg-steel-100 ring-2' : 'border-slate-200 bg-white hover:border-slate-300'}">
+          <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-steel-800 flex items-center gap-1"><i data-lucide="${c.icon}" class="w-3.5 h-3.5"></i>${c.key}</span>
-            <span class="text-[11px] font-bold text-steel-700">${pct}%</span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${count}</span>
           </div>
-          <input type="range" min="0" max="60" value="${w}" onclick="event.stopPropagation()" oninput="updateFactorWeight('${c.key}', this.value)" class="w-full accent-steel-700" />
-        </div>`;
+        </button>`;
       }).join('');
-
-      document.getElementById('fishboneBalanceNote').textContent = `ผลรวมน้ำหนักดิบ: ${totalW} (ไม่บังคับให้รวม 100% ที่ Machine) — คลิกก้างปลาเพื่อดูข้อสังเกต`;
 
       const cur = M41H_CARDS.find(c => c.key === state.activeFactor) || M41H_CARDS[0];
       const subCauses = state.causes[cur.key] || [];
@@ -2163,13 +2262,15 @@ input:focus, select:focus, textarea:focus {
           <div class="flex items-start justify-between gap-2">
             <div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-steel-800 text-white">${r.factor}</span>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded ${r.type.includes('Fact') ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'} ml-1">${r.type}</span>
               <span class="text-[10px] font-semibold px-2 py-0.5 rounded ${(r.status==='Confirmed') ? 'bg-emerald-100 text-emerald-800' : (r.status==='Rejected' ? 'bg-rose-100 text-rose-800' : 'bg-slate-200 text-slate-700')} ml-1">${r.status || 'Pending'}</span>
               <h4 class="text-xs font-bold text-steel-800 mt-1">${r.issue}</h4>
               <p class="text-[11px] text-slate-500">Evidence: ${r.evidence}</p>
               ${(r.verifiedBy || r.verifiedAt) ? `<p class="text-[10px] text-slate-400">Audit: ${r.verifiedBy || 'Engineer'} • ${r.verifiedAt || '-'}</p>` : ''}
             </div>
-            <div class="flex gap-1">
+            <div class="flex items-center gap-1 shrink-0">
+              ${r.sentToCapa
+                ? `<span class="px-2 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-[10px] font-semibold">ส่งแล้ว (${escapeXml(r.sentToCapa)})</span>`
+                : `<button type="button" onclick="sendRcaItemToCapa('${r.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-semibold transition">ส่งเข้า CAPA</button>`}
               <button onclick="editRca('${r.id}')" class="p-1.5 rounded-lg text-steel-700 hover:bg-steel-100"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
               <button onclick="delRca('${r.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
             </div>
@@ -2204,8 +2305,7 @@ input:focus, select:focus, textarea:focus {
         id: id || 'r-' + Date.now(),
         issue: document.getElementById('rcaIssue').value.trim(),
         factor: document.getElementById('rcaFactor').value,
-        type: document.getElementById('rcaType').value,
-        status: document.getElementById('rcaStatus').value || 'Pending',
+        status: document.getElementById('rcaStatus').value || 'Confirmed',
         verifiedBy: document.getElementById('rcaVerifiedBy').value.trim() || 'Engineer',
         verifiedAt: new Date().toLocaleString('th-TH'),
         evidence: document.getElementById('rcaEvidence').value.trim(),
@@ -2228,8 +2328,7 @@ input:focus, select:focus, textarea:focus {
       document.getElementById('rcaEditId').value = r.id;
       document.getElementById('rcaIssue').value = r.issue;
       document.getElementById('rcaFactor').value = r.factor;
-      document.getElementById('rcaType').value = r.type;
-      document.getElementById('rcaStatus').value = r.status || 'Pending';
+      document.getElementById('rcaStatus').value = r.status || 'Confirmed';
       document.getElementById('rcaVerifiedBy').value = r.verifiedBy || '';
       document.getElementById('rcaEvidence').value = r.evidence;
       document.getElementById('w1').value = r.w1;
@@ -2252,28 +2351,7 @@ input:focus, select:focus, textarea:focus {
     }
 
     // =====================================================================
-    // 6. MODULE 3: IE TOOLS & ADVISOR
-    // =====================================================================
-    function renderIeTools() {
-      const f = document.getElementById('ieLossFilter').value;
-      const list = IE_TOOLS_DATA.filter(x => f === 'ALL' || x.group === f);
-      document.getElementById('ieToolsGrid').innerHTML = list.map(x => `
-        <div class="panel p-5 border-t-4 border-t-steel-700 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-steel-100 text-steel-800">${x.group}</span>
-            <div class="flex gap-1.5 text-[10px] font-bold">
-              <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Impact: ${x.impact}</span>
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">Effort: ${x.effort}</span>
-            </div>
-          </div>
-          <h4 class="text-sm font-bold text-steel-800">${x.tool}</h4>
-          <p class="text-xs text-slate-600 leading-relaxed">${x.desc}</p>
-        </div>
-      `).join('');
-    }
-
-    // =====================================================================
-    // 8. MODULE 5: CAPA TRACKER
+    // 6. MODULE 3: CAPA TRACKER
     // =====================================================================
     function renderCAPA() {
       const badge = {
@@ -2282,7 +2360,7 @@ input:focus, select:focus, textarea:focus {
         'Pending Verify': 'bg-sky-100 text-sky-800',
         'Closed': 'bg-emerald-100 text-emerald-800'
       };
-      document.getElementById('capaBody').innerHTML = state.capa.map(c => `
+      document.getElementById('capaBody').innerHTML = state.capa.length ? state.capa.map(c => `
         <tr class="hover:bg-slate-50">
           <td class="px-3 py-2.5 font-bold text-steel-800">${c.id}</td>
           <td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded bg-slate-100 font-semibold">${c.type}</span></td>
@@ -2296,11 +2374,47 @@ input:focus, select:focus, textarea:focus {
             </select>
           </td>
           <td class="px-3 py-2.5 text-center">
-            <button onclick="delCapa('${c.id}')" class="p-1 rounded text-rose-600 hover:bg-rose-50"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            <div class="flex items-center justify-center gap-1.5">
+              ${c.status !== 'Closed'
+                ? `<button type="button" onclick="selectCapaForPost('${c.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold transition">วัดผล / ปิดงาน</button>`
+                : `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">ปิดแล้ว</span>`}
+              <button onclick="delCapa('${c.id}')" class="p-1 rounded text-rose-600 hover:bg-rose-50"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
           </td>
         </tr>
-      `).join('');
+      `).join('') : `<tr><td colspan="8" class="px-3 py-6 text-center text-slate-400">ยังไม่มีรายการ CAPA — กดส่งมาจากหน้า "2. วิเคราะห์สาเหตุ (RCA)" หรือกด "+ เพิ่ม CAPA เอง"</td></tr>`;
+
+      const pCapaSel = document.getElementById('pCapaId');
+      if (pCapaSel) {
+        const curVal = pCapaSel.value;
+        pCapaSel.innerHTML = state.capa.length
+          ? state.capa.map(c => `<option value="${c.id}">${c.id} — ${c.action.slice(0, 32)}${c.action.length > 32 ? '…' : ''}</option>`).join('')
+          : '<option value="CAPA-MANUAL">ยังไม่มี CAPA (บันทึกทั่วไป)</option>';
+        if (curVal && state.capa.some(c => c.id === curVal)) pCapaSel.value = curVal;
+      }
       safeCreateIcons();
+    }
+
+    function selectCapaForPost(id) {
+      const c = state.capa.find(x => x.id === id);
+      if (!c) return;
+      const pCapa = document.getElementById('pCapaId');
+      if (pCapa) pCapa.value = c.id;
+      const match = `${c.action} ${c.wiRev || ''}`.match(/MC-0[1-5]/i);
+      const pMachine = document.getElementById('pMachine');
+      if (match && pMachine) pMachine.value = match[0].toUpperCase();
+      const form = document.getElementById('postForm');
+      if (form) form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const actEl = document.getElementById('pActual');
+      if (actEl) setTimeout(() => actEl.focus(), 300);
+      toast(`เลือก ${c.id} แล้ว — กรอกยอดผลิตหลังปรับปรุงด้านล่างได้เลย`, 'info');
+    }
+
+    function clearDefaultCapas() {
+      state.capa = [];
+      persist();
+      renderCAPA();
+      toast('ล้างรายการ CAPA แล้ว — สามารถส่งรายการใหม่จากหน้า 2 ได้เลย', 'info');
     }
 
     function addCapaRow(e) {
@@ -2322,6 +2436,13 @@ input:focus, select:focus, textarea:focus {
     }
 
     function updateCapaStatus(id, status) {
+      if (status === 'Closed') {
+        state.capa = state.capa.filter(c => c.id !== id);
+        persist();
+        renderCAPA();
+        toast(`ปิดงาน ${id} และนำออกจากรายการค้างแล้ว`, 'success');
+        return;
+      }
       state.capa = state.capa.map(c => c.id === id ? { ...c, status } : c);
       persist();
       renderCAPA();
@@ -2367,28 +2488,21 @@ input:focus, select:focus, textarea:focus {
       const postRate = (sc / act) * 100;
       const deltaPp = postRate - getBaselineRate();
       const chkScrap = document.getElementById('gateScrap').checked;
-      const chkWi = document.getElementById('gateWi').checked;
       const chkSign = document.getElementById('gateSign').checked;
 
       if (chkScrap && postRate > TARGET_SCRAP) {
         toast(`Closure Gate: Scrap Rate (${postRate.toFixed(2)}%) ยังเกินเป้าหมาย ${TARGET_SCRAP.toFixed(2)}% ไม่สามารถติ๊กผ่านเกณฑ์ได้`, 'error');
         return;
       }
-      const openPrev = state.capa.filter(c => c.type === 'Preventive' && c.status !== 'Closed');
-      if (chkSign && openPrev.length > 0) {
-        toast(`Closure Gate: ยังมี Preventive CAPA (${openPrev.map(c => c.id).join(', ')}) ที่ยังไม่ Closed`, 'error');
-        return;
-      }
-      const gateOk = chkScrap && chkWi && chkSign && postRate <= TARGET_SCRAP && openPrev.length === 0;
+      const gateOk = chkScrap && chkSign && postRate <= TARGET_SCRAP;
+      const capaId = document.getElementById('pCapaId').value.trim();
 
       state.post.unshift({
         id: 'p-' + Date.now(),
-        capaId: document.getElementById('pCapaId').value.trim(),
-        wiRev: document.getElementById('pWiRev').value.trim(),
+        capaId,
         start: document.getElementById('pStart').value,
         end: document.getElementById('pEnd').value,
         machine: document.getElementById('pMachine').value,
-        cost: Number(document.getElementById('pCost').value) || 0,
         actual: act,
         scrap: sc,
         dt: Number(document.getElementById('pDT').value) || 0,
@@ -2397,25 +2511,37 @@ input:focus, select:focus, textarea:focus {
         gateOk,
         signoff: document.getElementById('pSignoff').value.trim()
       });
+
+      if (gateOk && capaId && capaId !== 'CAPA-MANUAL') {
+        state.capa = state.capa.filter(c => c.id !== capaId);
+      }
+
+      // Clear postForm for next entry
+      const today = new Date().toISOString().slice(0, 10);
+      e.target.reset();
+      document.getElementById('pStart').value = today;
+      document.getElementById('pEnd').value = today;
+      document.getElementById('pDT').value = '80';
+      previewPostMath();
+
       persist();
+      renderCAPA();
       renderPost();
-      toast('บันทึกข้อมูลหลังปรับปรุงแล้ว');
+      toast(gateOk ? `ปิดงาน ${capaId} สำเร็จ (บันทึกประวัติและล้างฟอร์มแล้ว)` : 'บันทึกข้อมูลหลังปรับปรุงและล้างฟอร์มแล้ว');
     }
 
     function loadDemoPost() {
-      document.getElementById('pCapaId').value = 'CAPA-02';
-      document.getElementById('pWiRev').value = 'WI-CNC-03 Rev.3';
+      const pCapa = document.getElementById('pCapaId');
+      if (pCapa && pCapa.options.length > 0) pCapa.selectedIndex = 0;
       document.getElementById('pStart').value = '2026-11-21';
       document.getElementById('pEnd').value = '2026-11-27';
       document.getElementById('pMachine').value = 'MC-03';
-      document.getElementById('pCost').value = '18500';
       document.getElementById('pActual').value = '2800';
       document.getElementById('pScrap').value = '22';
       document.getElementById('pDT').value = '80';
       document.getElementById('gateScrap').checked = true;
-      document.getElementById('gateWi').checked = true;
       document.getElementById('gateSign').checked = true;
-      document.getElementById('pSignoff').value = 'วิศวกร IE / หัวหน้า QA';
+      document.getElementById('pSignoff').value = document.getElementById('userBadgeName')?.textContent || 'วิศวกร IE / QA';
       previewPostMath();
     }
 
@@ -2438,14 +2564,12 @@ input:focus, select:focus, textarea:focus {
         <tr class="hover:bg-slate-50">
           <td class="px-3 py-2 font-bold text-steel-800">${r.capaId}</td>
           <td class="px-3 py-2">${r.machine}</td>
-          <td class="px-3 py-2">${r.wiRev}</td>
           <td class="px-3 py-2 text-right font-bold ${r.postRate <= TARGET_SCRAP ? 'text-emerald-600' : 'text-amber-600'}">${r.postRate.toFixed(2)}%</td>
           <td class="px-3 py-2 text-right text-emerald-700">${r.deltaPp >= 0 ? '+' : ''}${r.deltaPp.toFixed(2)} pp</td>
-          <td class="px-3 py-2 text-right">${r.cost.toLocaleString()}</td>
           <td class="px-3 py-2">${r.gateOk ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">PASS</span>' : '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">PENDING</span>'}</td>
           <td class="px-3 py-2">${r.signoff}</td>
         </tr>
-      `).join('') : `<tr><td colspan="8" class="px-3 py-5 text-center text-slate-400">กรอกข้อมูลหลังปรับปรุงทางซ้ายเพื่อแสดงประวัติ</td></tr>`;
+      `).join('') : `<tr><td colspan="6" class="px-3 py-5 text-center text-slate-400">กรอกข้อมูลหลังปรับปรุงทางซ้ายเพื่อแสดงประวัติ</td></tr>`;
 
       destroyChart('ba');
       const machines = ['MC-01', 'MC-02', 'MC-03', 'MC-04', 'MC-05'];
@@ -2492,12 +2616,11 @@ input:focus, select:focus, textarea:focus {
     function renderModule(id) {
       if (id === 'intake') renderIntake();
       if (id === 'rca') renderRCA();
-      if (id === 'tools') renderIeTools();
-      if (id === 'post') renderPost();
+      if (id === 'tools') { renderCAPA(); renderPost(); }
     }
 
     function renderAll() {
-      [renderIntake, renderRCA, renderIeTools, renderCAPA, renderPost].forEach(fn => {
+      [renderIntake, renderRCA, renderCAPA, renderPost].forEach(fn => {
         try { fn(); } catch (e) { console.error(fn.name, e); }
       });
     }
