@@ -27,9 +27,20 @@ const app = express();
 app.use(cors());
 app.use(express.json({ limit: '10mb' }));
 
-app.use((req, res, next) => {
+let dbReadyPromise = null;
+function ensureDbReady() {
+  if (!dbReadyPromise) dbReadyPromise = db.initDb();
+  return dbReadyPromise;
+}
+
+app.use(async (req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  next();
+  try {
+    await ensureDbReady();
+    next();
+  } catch (err) {
+    res.status(500).json({ error: 'Database init failed: ' + err.message });
+  }
 });
 
 function requireAuth(req, res, next) {
@@ -205,13 +216,17 @@ app.get('*', (req, res) => {
   res.sendFile(filePath);
 });
 
-db.initDb()
-  .then(mode => {
-    app.listen(PORT, '0.0.0.0', () => {
-      console.log(`IE RCA & CAPA Full-Stack Server running on http://0.0.0.0:${PORT} (DB: ${mode})`);
+if (!process.env.VERCEL) {
+  ensureDbReady()
+    .then(mode => {
+      app.listen(PORT, '0.0.0.0', () => {
+        console.log(`IE RCA & CAPA Full-Stack Server running on http://0.0.0.0:${PORT} (DB: ${mode})`);
+      });
+    })
+    .catch(err => {
+      console.error('Database initialization failed:', err);
+      process.exit(1);
     });
-  })
-  .catch(err => {
-    console.error('Database initialization failed:', err);
-    process.exit(1);
-  });
+}
+
+module.exports = app;
