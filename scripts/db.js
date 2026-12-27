@@ -1,10 +1,13 @@
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const bcrypt = require('bcryptjs');
 const { Pool } = require('pg');
 
 const ROOT = path.resolve(__dirname, '..');
-const LOCAL_DB_PATH = path.join(ROOT, 'data', 'db.json');
+const LOCAL_DB_PATH = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'ie_rca_db.json')
+  : path.join(ROOT, 'data', 'db.json');
 
 const DEFAULT_SEED = {
   w41h: {
