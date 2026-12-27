@@ -52,38 +52,6 @@
       { key: 'Environment', th: 'สภาพแวดล้อม (Env.)', icon: 'thermometer', defaultWeight: 8, note: 'Ambient Temp, Chiller airflow และฝุ่นสะสมบริเวณจุดระบายความร้อนของสายการผลิต' }
     ];
 
-    const DEFAULT_WI_AUDITS = {
-      'WI-CNC-03': [
-        { dim: 'Completeness', score: 2, status: 'ขาด Stop Criteria', gap: 'ไม่ระบุเกณฑ์หยุดเครื่องเมื่อ Coolant > 27°C' },
-        { dim: 'Sequence & Ergonomics', score: 3, status: 'พอใช้', gap: 'จุดวัด OD อยู่คนละฝั่งกับแผงชดเชย Offset' },
-        { dim: 'Visual / Poka-Yoke', score: 2, status: 'ขาดภาพอ้างอิง', gap: 'ไม่มีรูป Datum และจุดเช็ก Sensor Alarm' },
-        { dim: 'Tool & Sensor Check', score: 2, status: 'ไม่ครบถี่', gap: 'ไม่ระบุรอบล้างไส้กรอง Chiller รายสัปดาห์' },
-        { dim: 'Version Control', score: 3, status: 'ต้องตรวจบอร์ด', gap: 'พบ Rev. เก่าแขวนคู่กับ Rev.2 บนเครื่อง' }
-      ],
-      'WI-CNC-04': [
-        { dim: 'Completeness', score: 3, status: 'บางส่วน', gap: 'ไม่มีเกณฑ์ตรวจ Runout หลังเปลี่ยน Holder' },
-        { dim: 'Sequence & Ergonomics', score: 4, status: 'ดี', gap: 'ลำดับการตั้งศูนย์สอดคล้องกับหน้างาน' },
-        { dim: 'Visual / Poka-Yoke', score: 3, status: 'พอใช้', gap: 'ควรเพิ่มภาพตัวอย่างขอบ Burr ที่ Reject' },
-        { dim: 'Tool & Sensor Check', score: 2, status: 'ขาดเกณฑ์', gap: 'ไม่กำหนด % Tool Life สูงสุดก่อนเปลี่ยน' },
-        { dim: 'Version Control', score: 4, status: 'ตรงระบบ', gap: 'เลข Rev. ตรงกันแต่ขาดวันทบทวน' }
-      ],
-      'WI-LOT-ST41': [
-        { dim: 'Completeness', score: 2, status: 'ขาด Sampling', gap: 'ตรวจเฉพาะใบ Cert ไม่สุ่มวัด Steel Bar' },
-        { dim: 'Sequence & Ergonomics', score: 3, status: 'พอใช้', gap: 'การย้าย Lot เข้าจุดพักยังรอ Forklift นาน' },
-        { dim: 'Visual / Poka-Yoke', score: 2, status: 'ไม่มี Tag แยก', gap: 'สี Tag แยก Lot ไม่ชัดเจนในกะดึก' },
-        { dim: 'Tool & Sensor Check', score: 3, status: 'พอใช้', gap: 'ขาดบันทึกค่าความแข็งก่อนปล่อย Lot' },
-        { dim: 'Version Control', score: 3, status: 'รออัปเดต', gap: 'ต้องเพิ่มหัวข้อ Handover Checklist' }
-      ]
-    };
-
-    const IE_TOOLS_DATA = [
-      { group: 'Thermal / Drift', tool: 'Pareto, Stratification & Gage R&R', impact: 'High', effort: 'Medium', desc: 'แยก Variation ของเครื่องมือวัด (Gage R&R) และจัดกลุ่มตาม Lot/Shift ก่อนตีความ Drift ของ MC-03 และ MC-04' },
-      { group: 'Thermal / Drift', tool: 'SPC / Control Chart (Xbar-R)', impact: 'High', effort: 'Medium', desc: 'ตั้ง Control Limit ของ Coolant Temp และมิติสำคัญเพื่อตรวจจับ Trend ก่อนเกิด Scrap เกิน 1.20%' },
-      { group: 'Shift Gap', tool: 'Standard Work & Gemba Walk', impact: 'High', effort: 'Low', desc: 'ทำ Shift Handover Checklist บังคับส่งมอบค่า Offset, สภาพ Insert และความถี่สุ่มวัดระหว่าง Shift A กับ Shift B' },
-      { group: 'Material Lot', tool: 'Poka-Yoke & Incoming Sampling', impact: 'High', effort: 'Medium', desc: 'แยก Lot/Supplier Tag ให้ชัดเจน กำหนด Incoming Sampling และเพิ่ม Bar-end cut-off margin ลด Burr_Edge' },
-      { group: 'Changeover / DT', tool: 'SMED & Yamazumi Chart', impact: 'Medium', effort: 'Medium', desc: 'ย้ายงานเตรียม Tool/Gage/Lot ออกนอกเวลาหยุดเครื่อง (External Setup) ลด Minor Stop และ Sensor_Alarm' }
-    ];
-
     const DEFAULT_RCA = [
       {
         id: 'r-1', issue: 'MC-03 OD_Oversize & Surface_Roughness', factor: 'Machine', type: 'Hypothesis (รอตรวจ Gemba)',
@@ -109,6 +77,7 @@
       weights: 'ie_suite_weights_v1',
       w41h: 'ie_suite_w41h_v1',
       causes: 'ie_suite_fishbone_causes_v1',
+      triage: 'ie_suite_triage_v1',
       auth: 'ie_suite_auth_v1'
     };
 
@@ -150,18 +119,43 @@
       howMuch: 'Scrap Rate สูงกว่า 1.20% พร้อม Downtime สะสมจาก Sensor_Alarm และ Tool Change'
     };
 
+    function safeLSGet(key, fallback) {
+      try {
+        const v = localStorage.getItem(key);
+        return v ? JSON.parse(v) : fallback;
+      } catch (_e) { return fallback; }
+    }
+    function safeLSSet(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (_e) {}
+    }
+    function safeSSGet(key) {
+      try { return sessionStorage.getItem(key); } catch (_e) { return window.__authFallback || null; }
+    }
+    function safeSSSet(key, val) {
+      window.__authFallback = val;
+      try { sessionStorage.setItem(key, val); } catch (_e) {}
+    }
+    function safeSSRemove(key) {
+      window.__authFallback = null;
+      try { sessionStorage.removeItem(key); } catch (_e) {}
+    }
+
     let state = {
       modeLabel: 'Baseline 14d',
       dataset: [...DATASETS.baseline],
       rcaMode: 'fast',
       insights: [],
+      topAnalysis: null,
+      aiApproval: 'pending',
+      aiEditing: false,
       activeFactor: 'Man',
-      weights: JSON.parse(localStorage.getItem(KEYS.weights)) || { ...DEFAULT_WEIGHTS },
-      w41h: JSON.parse(localStorage.getItem(KEYS.w41h)) || { ...DEFAULT_W41H },
-      causes: JSON.parse(localStorage.getItem(KEYS.causes)) || JSON.parse(JSON.stringify(DEFAULT_FISHBONE_CAUSES)),
-      rca: JSON.parse(localStorage.getItem(KEYS.rca)) || DEFAULT_RCA,
-      capa: JSON.parse(localStorage.getItem(KEYS.capa)) || DEFAULT_CAPA,
-      post: JSON.parse(localStorage.getItem(KEYS.post)) || []
+      weights: safeLSGet(KEYS.weights, { ...DEFAULT_WEIGHTS }),
+      w41h: safeLSGet(KEYS.w41h, { ...DEFAULT_W41H }),
+      causes: safeLSGet(KEYS.causes, JSON.parse(JSON.stringify(DEFAULT_FISHBONE_CAUSES))),
+      rca: safeLSGet(KEYS.rca, DEFAULT_RCA),
+      capa: safeLSGet(KEYS.capa, DEFAULT_CAPA),
+      post: safeLSGet(KEYS.post, []),
+      triage: safeLSGet(KEYS.triage, [false, false, false, false])
     };
 
     let charts = {};
@@ -177,16 +171,17 @@
     }
 
     function persist() {
-      localStorage.setItem(KEYS.rca, JSON.stringify(state.rca));
-      localStorage.setItem(KEYS.capa, JSON.stringify(state.capa));
-      localStorage.setItem(KEYS.post, JSON.stringify(state.post));
-      localStorage.setItem(KEYS.weights, JSON.stringify(state.weights));
-      localStorage.setItem(KEYS.w41h, JSON.stringify(state.w41h));
-      localStorage.setItem(KEYS.causes, JSON.stringify(state.causes));
+      safeLSSet(KEYS.rca, state.rca);
+      safeLSSet(KEYS.capa, state.capa);
+      safeLSSet(KEYS.post, state.post);
+      safeLSSet(KEYS.weights, state.weights);
+      safeLSSet(KEYS.w41h, state.w41h);
+      safeLSSet(KEYS.causes, state.causes);
+      safeLSSet(KEYS.triage, state.triage);
     }
 
     function applyAuthUI() {
-      const raw = sessionStorage.getItem(KEYS.auth);
+      const raw = safeSSGet(KEYS.auth);
       const loginEl = document.getElementById('loginScreen');
       const badgeEl = document.getElementById('userBadgeName');
       if (!raw) {
@@ -205,22 +200,25 @@
     }
 
     function handleLogin(e) {
-      e.preventDefault();
-      const username = document.getElementById('loginUser').value.trim();
-      const password = document.getElementById('loginPass').value;
-      const role = document.getElementById('loginRole').value;
-      if (!username || !password) {
-        toast('กรุณากรอกชื่อผู้ใช้และรหัสผ่าน', 'warn');
-        return;
+      if (e && e.preventDefault) e.preventDefault();
+      const username = (document.getElementById('loginUser')?.value || '').trim() || 'ie_engineer';
+      const password = document.getElementById('loginPass')?.value || '';
+      const role = document.getElementById('loginRole')?.value || 'IE Engineer';
+      if (!password) {
+        toast('กรุณากรอกรหัสผ่าน', 'warn');
+        return false;
       }
-      sessionStorage.setItem(KEYS.auth, JSON.stringify({ username, role, loginAt: new Date().toISOString() }));
+      safeSSSet(KEYS.auth, JSON.stringify({ username, role, loginAt: new Date().toISOString() }));
+      const loginEl = document.getElementById('loginScreen');
+      if (loginEl) loginEl.classList.add('hidden');
       applyAuthUI();
       safeCreateIcons();
       toast(`ยินดีต้อนรับ ${username} (${role})`, 'success');
+      return false;
     }
 
     function handleLogout() {
-      sessionStorage.removeItem(KEYS.auth);
+      safeSSRemove(KEYS.auth);
       applyAuthUI();
       toast('ออกจากระบบเรียบร้อย', 'info');
     }
@@ -271,10 +269,9 @@
     // 3. NAVIGATION
     // =====================================================================
     const MOD_META = {
-      intake: { t: 'Intake & Overview', s: 'นำเข้าข้อมูล Excel/CSV/จำลองการผลิต ตรวจความครบถ้วน และวิเคราะห์ Baseline' },
-      rca: { t: '4W1H & Fishbone', s: 'กรอบ 4W1H (อัปเดตอัตโนมัติจากไฟล์), แผนภาพก้างปลา 6 ปัจจัย และ 5-Why พร้อมหลักฐาน' },
-      tools: { t: 'IE Tools & CAPA', s: 'จับคู่เครื่องมือ IE ตามกลุ่มความสูญเสีย และติดตาม Containment/Corrective/Preventive' },
-      post: { t: 'Post-Improvement Entry', s: 'บันทึกผลหลังปรับปรุง เทียบ Before/After และตรวจ Closure Gate' }
+      intake: { t: '1. นำเข้าข้อมูล & ภาพรวม', s: 'นำเข้าไฟล์ Excel/CSV และดูยอดผลิต/ของเสียรายเครื่องจักร' },
+      rca: { t: '2. วิเคราะห์สาเหตุ (RCA)', s: 'ผลวิเคราะห์อันดับ 1 (AI), 4W1H, ก้างปลา 6M และลำดับลงหน้างาน 4 ขั้น' },
+      tools: { t: '3. CAPA & วัดผลหลังแก้', s: 'ติดตามมาตรการแก้ไขจากหน้า RCA และบันทึกผลหลังปรับปรุง (Before vs After)' }
     };
 
     function switchMod(id) {
@@ -371,51 +368,101 @@
         howMuch: `ยอดผลิตรวม ${total.toLocaleString()} ชิ้น | เสีย ${scrap.toLocaleString()} ชิ้น (${rate.toFixed(2)}%) | Downtime ${dt.toLocaleString()} นาที`
       };
 
-      // Data-Driven Pareto 80/20 Insights & 6M Weight Suggestions
-      const insights = [];
+      // Top #1 Highest Defect & Machine AI Analysis
+      const sortedDefs = Object.entries(defCounts).sort((a, b) => b[1] - a[1]);
+      const topDef = sortedDefs[0];
       const worstM = Object.entries(mStats)
-        .map(([m, v]) => ({ m, pct: v.a ? (v.s / v.a) * 100 : 0, s: v.s }))
+        .map(([m, v]) => ({ m, pct: v.a ? (v.s / v.a) * 100 : 0, s: v.s, a: v.a }))
         .sort((a, b) => b.pct - a.pct)[0];
       const hotRows = rows.filter(r => r.coolant > 27);
       const hotScrap = hotRows.reduce((s, r) => s + r.scrap, 0);
       const hotShare = scrap ? (hotScrap / scrap) * 100 : 0;
 
-      if (worstM && worstM.pct > TARGET_SCRAP) {
-        insights.push({
-          title: `เครื่อง ${worstM.m} วิกฤต (${worstM.pct.toFixed(2)}%)`,
-          factor: hotShare > 25 ? 'Machine' : 'Method',
-          evidence: `${worstM.m} เสีย ${worstM.s} ชิ้น | Coolant > 27°C คิดเป็น ${hotShare.toFixed(0)}% ของของเสียรวม`,
-          action: `ตรวจระบบระบายความร้อน/Chiller และพารามิเตอร์ตัดเฉือนของ ${worstM.m}`
-        });
+      const defShare = (topDef && scrap) ? ((topDef[1] / scrap) * 100).toFixed(1) : '0.0';
+      let likelyFactor = 'Machine';
+      let likelyCause = `เครื่อง ${worstM ? worstM.m : '-'} มีอุณหภูมิ Coolant > 27°C คิดเป็น ${hotShare.toFixed(0)}% ของของเสียรวม ทำให้เกิดปัญหา ${topDef ? topDef[0] : '-'}`;
+      let proposedAction = `ตรวจสอบและล้างระบบระบายความร้อน Chiller ของ ${worstM ? worstM.m : 'เครื่องหลัก'} พร้อมตรวจพารามิเตอร์ตัดเฉือน`;
+      if (topDef && (topDef[0] === 'Burr_Edge' || topDef[0] === 'Length_Short')) {
+        likelyFactor = 'Material';
+        proposedAction = `ตรวจ Incoming Sampling และความแข็ง/ขนาดของวัตถุดิบ รวมถึงปรับรอบเปลี่ยน Insert`;
       }
-      if (Math.abs(rB - rA) > 0.3) {
-        const worseShift = rB > rA ? 'Shift B' : 'Shift A';
-        insights.push({
-          title: `ช่องว่างระหว่างกะ (${worseShift} สูงกว่า)`,
-          factor: 'Man',
-          evidence: `Shift A: ${rA.toFixed(2)}% vs Shift B: ${rB.toFixed(2)}% (ต่าง ${Math.abs(rB - rA).toFixed(2)} pp)`,
-          action: `ทำ Shift Handover Checklist ส่งมอบค่า Offset และความถี่สุ่มวัดระหว่างกะ`
-        });
-      }
-      const lotStats = {};
-      rows.forEach(r => {
-        if (!lotStats[r.lot]) lotStats[r.lot] = { a: 0, s: 0 };
-        lotStats[r.lot].a += r.actual;
-        lotStats[r.lot].s += r.scrap;
-      });
-      const worstLot = Object.entries(lotStats)
-        .map(([l, v]) => ({ l, pct: v.a ? (v.s / v.a) * 100 : 0, s: v.s }))
-        .sort((a, b) => b.pct - a.pct)[0];
-      if (worstLot && worstLot.pct > TARGET_SCRAP) {
-        insights.push({
-          title: `วัตถุดิบ ${worstLot.l} (${worstLot.pct.toFixed(2)}%)`,
-          factor: 'Material',
-          evidence: `${worstLot.l} เสีย ${worstLot.s} ชิ้น (สัมพันธ์กับ Burr_Edge / Length_Short)`,
-          action: `เพิ่ม Incoming Sampling และตรวจ Hardness/ขนาดบาร์เหล็ก ${worstLot.l}`
-        });
-      }
-      state.insights = insights;
+
+      state.topAnalysis = topDef ? {
+        defect: topDef[0],
+        defectQty: topDef[1],
+        defectShare: defShare,
+        machine: worstM ? worstM.m : '-',
+        machinePct: worstM ? worstM.pct.toFixed(2) : '0.00',
+        factor: likelyFactor,
+        cause: likelyCause,
+        action: proposedAction
+      } : null;
+      state.aiApproval = 'pending';
+      state.aiEditing = false;
+      state.insights = [];
       persist();
+    }
+
+    function toggleAiEdit(editing) {
+      state.aiEditing = editing;
+      renderRCA();
+    }
+
+    function saveAiEdit(e) {
+      e.preventDefault();
+      if (!state.topAnalysis) return;
+      state.topAnalysis.factor = document.getElementById('aiEditFactor').value;
+      state.topAnalysis.cause = document.getElementById('aiEditCause').value.trim();
+      state.topAnalysis.action = document.getElementById('aiEditAction').value.trim();
+      state.aiEditing = false;
+      persist();
+      renderRCA();
+      toast('ปรับแก้ไขผลวิเคราะห์เรียบร้อย กดอนุมัติเพื่อส่งเข้า CAPA ได้เลย');
+    }
+
+    function approveTopAiAnalysis() {
+      if (!state.topAnalysis) return;
+      state.aiApproval = 'approved';
+      const t = state.topAnalysis;
+      const engineer = document.getElementById('userBadgeName')?.textContent || 'IE Engineer';
+      state.rca.unshift({
+        id: 'r-' + Date.now(),
+        issue: `[อันดับ 1] ${t.defect} ที่ ${t.machine} (${t.defectQty} ชิ้น / ${t.defectShare}%)`,
+        factor: t.factor,
+        status: 'Confirmed',
+        verifiedBy: engineer,
+        verifiedAt: new Date().toLocaleString('th-TH'),
+        evidence: t.cause,
+        w1: t.cause,
+        w2: '', w3: '', w4: '', w5: ''
+      });
+      const nextId = `CAPA-${String(state.capa.length + 1).padStart(2, '0')}`;
+      state.capa.unshift({
+        id: nextId,
+        type: 'Corrective',
+        wiRev: `${t.factor} (AI Approved)`,
+        action: `[${t.defect} @ ${t.machine}] ${t.action}`,
+        owner: engineer,
+        due: new Date().toISOString().slice(0, 10),
+        status: 'Open'
+      });
+      persist();
+      renderRCA();
+      renderCAPA();
+      toast(`อนุมัติผลวิเคราะห์อันดับ 1 และส่งเข้า ${nextId} แล้ว`);
+    }
+
+    function rejectTopAiAnalysis() {
+      if (!state.topAnalysis) return;
+      state.aiApproval = 'rejected';
+      const t = state.topAnalysis;
+      document.getElementById('rcaIssue').value = `[แก้ไขเอง] ${t.defect} ที่ ${t.machine}`;
+      document.getElementById('rcaFactor').value = t.factor;
+      document.getElementById('rcaEvidence').value = `ยอดเสีย ${t.defectQty} ชิ้น (${t.defectShare}%)`;
+      document.getElementById('rcaStatus').value = 'Confirmed';
+      renderRCA();
+      document.getElementById('rcaIssue').focus();
+      toast('ไม่อนุมัติผล AI — กรุณาระบุสาเหตุและหลักฐานเองด้านล่าง', 'warn');
     }
 
     function setRcaMode(mode) {
@@ -463,27 +510,28 @@
       toast('ดึงประเด็นวิกฤตเข้าฟอร์ม 5-Why แล้ว', 'info');
     }
 
-    function sendFormToCapa() {
-      const issue = document.getElementById('rcaIssue').value.trim();
-      const factor = document.getElementById('rcaFactor').value;
-      const evidence = document.getElementById('rcaEvidence').value.trim();
-      if (!issue) {
-        toast('กรุณากรอกประเด็นปัญหาก่อนส่งเข้า CAPA', 'warn');
+    function sendRcaItemToCapa(id) {
+      const r = state.rca.find(x => x.id === id);
+      if (!r) return;
+      if (r.status === 'Rejected') {
+        toast('รายการนี้ถูกปฏิเสธ (Rejected) กรุณาเปลี่ยนสถานะก่อนส่งเข้า CAPA', 'warn');
         return;
       }
       const nextId = `CAPA-${String(state.capa.length + 1).padStart(2, '0')}`;
       state.capa.unshift({
         id: nextId,
         type: 'Corrective',
-        wiRev: factor,
-        action: `${issue}${evidence ? ` (Evidence: ${evidence})` : ''}`,
-        owner: document.getElementById('rcaVerifiedBy').value.trim() || 'IE Engineer',
+        wiRev: `${r.factor} (จาก RCA)`,
+        action: `${r.issue}${r.evidence ? ` (หลักฐาน: ${r.evidence})` : ''}`,
+        owner: r.verifiedBy || document.getElementById('userBadgeName')?.textContent || 'IE Engineer',
         due: new Date().toISOString().slice(0, 10),
         status: 'Open'
       });
+      r.sentToCapa = nextId;
       persist();
+      renderRCA();
       renderCAPA();
-      toast(`สร้าง ${nextId} จาก Fast-Track RCA เรียบร้อย`);
+      toast(`สร้าง ${nextId} จากรายการ RCA เรียบร้อย`);
     }
 
     function loadSimulationMode(mode) {
@@ -687,7 +735,8 @@
         howMuch: document.getElementById('w4HowMuch').value.trim()
       };
       persist();
-      toast('บันทึกข้อมูล 4W1H เรียบร้อย');
+      renderGembaTriage();
+      toast('บันทึกข้อมูล 4W1H และอัปเดตเป้าการตรวจแล้ว');
     }
 
     function selectFishbone(factor) {
@@ -800,61 +849,174 @@
       });
     }
 
-    function renderRCA() {
-      hydrateW41hInputs();
-      if (!state.insights || !state.insights.length) autoPopulateRcaFromDataset(state.dataset);
-      const insGrid = document.getElementById('autoInsightsGrid');
-      if (insGrid) {
-        insGrid.innerHTML = state.insights.length ? state.insights.map((ins, idx) => `
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-2.5">
-            <div class="space-y-1">
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-steel-800 text-white">${ins.factor}</span>
-                <span class="text-[10px] font-semibold text-rose-600">Top Finding #${idx + 1}</span>
+    const GEMBA_TRIAGE_STEPS = [
+      { step: 1, factor: 'Measurement', wKey: 'what', wLabel: 'เป้าวัด (What)', title: '1. ตรวจการวัด (Measurement)', time: '5–10 นาที', desc: 'เช็ก Zero-point เครื่องมือวัดและวิธีวัดให้ตรงกัน กันข้อมูลหลอก' },
+      { step: 2, factor: 'Man', wKey: 'when', wLabel: 'ช่วง/กะ (When)', title: '2. ตรวจคนและวิธี (Man & Method)', time: '15–30 นาที', desc: 'เทียบหน้างานกะดี vs กะเสีย (Offset, รอบเปลี่ยน Insert) โดยไม่ต้องหยุดเครื่อง' },
+      { step: 3, factor: 'Material', wKey: 'who', wLabel: 'ผู้ตรวจ/ล็อต (Who)', title: '3. ตรวจวัตถุดิบ (Material)', time: '30 นาที', desc: 'สลับ Lot ที่สงสัยไปรันเครื่องปกติ (A/B Test) เพื่อแยกให้ขาดว่าเสียที่เหล็กหรือเครื่อง' },
+      { step: 4, factor: 'Machine', wKey: 'where', wLabel: 'เครื่องเป้าหมาย (Where)', title: '4. ตรวจเครื่องจักร (Machine & Env.)', time: 'หยุดเครื่อง/PM', desc: 'เมื่อ 3 ข้อแรกปกติ ค่อยหยุดเครื่องตรวจ Chiller, Coolant (>27°C), Spindle Runout' }
+    ];
+
+    function sendTriageStepToRca(idx) {
+      const s = GEMBA_TRIAGE_STEPS[idx];
+      if (!s) return;
+      const w = state.w41h || DEFAULT_W41H;
+      const hint = w[s.wKey] || '-';
+      if (!Array.isArray(state.triage) || state.triage.length !== 4) state.triage = [false, false, false, false];
+      state.triage[idx] = true;
+      persist();
+      renderGembaTriage();
+
+      document.getElementById('rcaFactor').value = s.factor;
+      document.getElementById('rcaIssue').value = `[Gemba ขั้น ${s.step}: ${s.factor}] ${w.what ? w.what.slice(0, 60) : s.title}`;
+      document.getElementById('rcaEvidence').value = `ตรวจหน้างานขั้นที่ ${s.step} (${s.wLabel}: ${hint})`;
+      document.getElementById('rcaStatus').value = 'Confirmed';
+      document.getElementById('rcaIssue').focus();
+      toast(`ดึงข้อมูลจาก 4W1H (${s.wLabel}) ลงฟอร์ม RCA แล้ว`, 'info');
+    }
+
+    function toggleTriageStep(idx) {
+      if (!Array.isArray(state.triage) || state.triage.length !== 4) {
+        state.triage = [false, false, false, false];
+      }
+      state.triage[idx] = !state.triage[idx];
+      persist();
+      renderGembaTriage();
+    }
+
+    function renderGembaTriage() {
+      const grid = document.getElementById('gembaTriageGrid');
+      const badge = document.getElementById('triageProgressBadge');
+      if (!grid) return;
+      const w = state.w41h || DEFAULT_W41H;
+      const doneCount = (state.triage || []).filter(Boolean).length;
+      if (badge) {
+        badge.textContent = `ตรวจแล้ว ${doneCount} / 4 ขั้น`;
+        badge.className = `text-xs font-semibold px-3 py-1 rounded-full ${doneCount === 4 ? 'bg-emerald-100 text-emerald-800' : 'bg-steel-100 text-steel-800'}`;
+      }
+      grid.innerHTML = GEMBA_TRIAGE_STEPS.map((s, idx) => {
+        const checked = !!(state.triage && state.triage[idx]);
+        const hintVal = w[s.wKey] || '-';
+        return `
+          <div class="p-3 rounded-xl border transition flex flex-col justify-between gap-2.5 ${checked ? 'border-emerald-200 bg-emerald-50' : 'border-slate-200 bg-slate-50'}">
+            <div class="space-y-1.5">
+              <label class="cursor-pointer flex items-center justify-between gap-1">
+                <span class="font-bold text-steel-900">${s.title}</span>
+                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTriageStep(${idx})" class="accent-emerald-600" />
+              </label>
+              <p class="text-[11px] text-slate-600 leading-snug">${s.desc}</p>
+              <div class="p-2 rounded-lg bg-white border border-slate-200 text-[11px]">
+                <span class="font-semibold text-steel-800">${s.wLabel}:</span>
+                <span class="text-slate-700">${escapeXml(hintVal)}</span>
               </div>
-              <h4 class="text-xs font-bold text-steel-900">${escapeXml(ins.title)}</h4>
-              <p class="text-[11px] text-slate-600">${escapeXml(ins.evidence)}</p>
             </div>
-            <div class="flex gap-1.5 pt-1">
-              <button type="button" onclick="fastTrackInsightToCapa(${idx})" class="flex-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold">ส่งเข้า CAPA ทันที</button>
-              <button type="button" onclick="openInsightInFiveWhy(${idx})" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-[11px] font-semibold">เจาะ 5-Why</button>
+            <div class="flex items-center justify-between gap-1.5 pt-1">
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600">${s.time}</span>
+              <button type="button" onclick="sendTriageStepToRca(${idx})" class="px-2.5 py-1 rounded-lg bg-steel-800 hover:bg-steel-700 text-white text-[10px] font-semibold transition">
+                พบสาเหตุ &rarr; RCA
+              </button>
             </div>
           </div>
-        `).join('') : '<p class="text-xs text-slate-500">ไม่พบความผิดปกติที่เกินเป้าหมาย 1.20%</p>';
+        `;
+      }).join('');
+    }
+
+    function renderRCA() {
+      hydrateW41hInputs();
+      renderGembaTriage();
+      if (!state.topAnalysis) autoPopulateRcaFromDataset(state.dataset);
+
+      const badgeEl = document.getElementById('aiApprovalBadge');
+      if (badgeEl) {
+        if (state.aiApproval === 'approved') {
+          badgeEl.textContent = 'อนุมัติแล้ว (ส่งเข้า CAPA แล้ว)';
+          badgeEl.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800';
+        } else if (state.aiApproval === 'rejected') {
+          badgeEl.textContent = 'ไม่อนุมัติ (กำลังแก้ไขเอง)';
+          badgeEl.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-rose-100 text-rose-800';
+        } else {
+          badgeEl.textContent = 'รออนุมัติจากวิศวกร';
+          badgeEl.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-800';
+        }
       }
-      const totalW = Object.values(state.weights).reduce((a, b) => a + Number(b || 0), 0) || 1;
-      const machineShare = (Number(state.weights.Machine || 0) / totalW) * 100;
-      const alertEl = document.getElementById('machineDominanceAlert');
-      if (machineShare >= 75) {
-        alertEl.textContent = `เตือน Bias: Machine สูงถึง ${machineShare.toFixed(0)}% (ควรตรวจ 5 ปัจจัยอื่นด้วย)`;
-        alertEl.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-rose-100 text-rose-800';
-      } else {
-        alertEl.textContent = `Multi-Factor Active (Machine ${machineShare.toFixed(0)}% / อื่นๆ ${(100 - machineShare).toFixed(0)}%)`;
-        alertEl.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800';
+
+      const heroEl = document.getElementById('topDefectHeroBox');
+      if (heroEl && state.topAnalysis) {
+        const t = state.topAnalysis;
+        if (state.aiEditing) {
+          heroEl.innerHTML = `
+            <form onsubmit="saveAiEdit(event)" class="space-y-2.5 text-xs">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-600 text-white">ของเสียอันดับ 1: ${escapeXml(t.defect)}</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-steel-800 text-white">เครื่องสูงสุด: ${escapeXml(t.machine)} (${t.machinePct}%)</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">หมวดก้างปลา (6M)</label>
+                  <select id="aiEditFactor" class="w-full px-2.5 py-1.5 text-xs">
+                    ${['Man','Machine','Material','Method','Measurement','Environment'].map(m => `<option value="${m}" ${t.factor===m?'selected':''}>${m}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="md:col-span-2">
+                  <label class="block font-semibold text-slate-700 mb-1">สาเหตุที่วิเคราะห์</label>
+                  <input id="aiEditCause" type="text" required value="${escapeXml(t.cause)}" class="w-full px-2.5 py-1.5 text-xs" />
+                </div>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">แนวทางแก้ไขแนะนำ</label>
+                <input id="aiEditAction" type="text" required value="${escapeXml(t.action)}" class="w-full px-2.5 py-1.5 text-xs" />
+              </div>
+              <div class="flex gap-2">
+                <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-steel-800 hover:bg-steel-700 text-white font-semibold">บันทึกการแก้ไข</button>
+                <button type="button" onclick="toggleAiEdit(false)" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700">ยกเลิก</button>
+              </div>
+            </form>
+          `;
+        } else {
+          heroEl.innerHTML = `
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-600 text-white">ของเสียอันดับ 1: ${escapeXml(t.defect)}</span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-steel-800 text-white">เครื่องสูงสุด: ${escapeXml(t.machine)} (${t.machinePct}%)</span>
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-steel-100 text-steel-800">หมวด 6M: ${escapeXml(t.factor)}</span>
+                </div>
+                <p class="text-xs font-bold text-steel-900">จำนวน ${t.defectQty.toLocaleString()} ชิ้น (${t.defectShare}% ของของเสียทั้งหมด)</p>
+                <p class="text-xs text-slate-700"><strong>สาเหตุ:</strong> ${escapeXml(t.cause)}</p>
+                <p class="text-xs text-emerald-800"><strong>แนวทางแก้ไข:</strong> ${escapeXml(t.action)}</p>
+              </div>
+              <div class="flex flex-wrap gap-2 shrink-0">
+                <button type="button" onclick="approveTopAiAnalysis()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+                  ✓ อนุมัติ &rarr; ส่ง CAPA
+                </button>
+                <button type="button" onclick="toggleAiEdit(true)" class="px-3.5 py-2 rounded-xl border border-steel-700 bg-white hover:bg-steel-100 text-steel-800 text-xs font-semibold transition">
+                  ✎ ปรับแก้ไข
+                </button>
+                <button type="button" onclick="rejectTopAiAnalysis()" class="px-3.5 py-2 rounded-xl border border-rose-300 bg-white hover:bg-rose-50 text-rose-700 text-xs font-semibold transition">
+                  ✕ ไม่อนุมัติ
+                </button>
+              </div>
+            </div>
+          `;
+        }
       }
 
       M41H_CARDS.forEach(c => {
-        const pct = ((Number(state.weights[c.key] || 0) / totalW) * 100).toFixed(0);
         const lbl = document.getElementById(`svgLbl${c.key}`);
-        if (lbl) lbl.textContent = `${c.key} (${pct}%)`;
+        if (lbl) lbl.textContent = c.key;
       });
 
       renderFishboneSubCausesSvg();
 
       document.getElementById('fishboneWeightsGrid').innerHTML = M41H_CARDS.map(c => {
         const active = state.activeFactor === c.key;
-        const w = Number(state.weights[c.key] || 0);
-        const pct = ((w / totalW) * 100).toFixed(0);
-        return `<div onclick="selectFishbone('${c.key}')" class="cursor-pointer p-3 rounded-xl border transition ${active ? 'border-steel-700 bg-steel-100 ring-2 ring-steel-700/25' : 'border-slate-200 bg-white hover:border-slate-300'}">
-          <div class="flex items-center justify-between mb-1">
+        const count = (state.causes[c.key] || []).length;
+        return `<button type="button" onclick="selectFishbone('${c.key}')" class="text-left p-2.5 rounded-xl border transition ${active ? 'border-steel-700 bg-steel-100 ring-2' : 'border-slate-200 bg-white hover:border-slate-300'}">
+          <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-steel-800 flex items-center gap-1"><i data-lucide="${c.icon}" class="w-3.5 h-3.5"></i>${c.key}</span>
-            <span class="text-[11px] font-bold text-steel-700">${pct}%</span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${count}</span>
           </div>
-          <input type="range" min="0" max="60" value="${w}" onclick="event.stopPropagation()" oninput="updateFactorWeight('${c.key}', this.value)" class="w-full accent-steel-700" />
-        </div>`;
+        </button>`;
       }).join('');
-
-      document.getElementById('fishboneBalanceNote').textContent = `ผลรวมน้ำหนักดิบ: ${totalW} (ไม่บังคับให้รวม 100% ที่ Machine) — คลิกก้างปลาเพื่อดูข้อสังเกต`;
 
       const cur = M41H_CARDS.find(c => c.key === state.activeFactor) || M41H_CARDS[0];
       const subCauses = state.causes[cur.key] || [];
@@ -900,13 +1062,15 @@
           <div class="flex items-start justify-between gap-2">
             <div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-steel-800 text-white">${r.factor}</span>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded ${r.type.includes('Fact') ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'} ml-1">${r.type}</span>
               <span class="text-[10px] font-semibold px-2 py-0.5 rounded ${(r.status==='Confirmed') ? 'bg-emerald-100 text-emerald-800' : (r.status==='Rejected' ? 'bg-rose-100 text-rose-800' : 'bg-slate-200 text-slate-700')} ml-1">${r.status || 'Pending'}</span>
               <h4 class="text-xs font-bold text-steel-800 mt-1">${r.issue}</h4>
               <p class="text-[11px] text-slate-500">Evidence: ${r.evidence}</p>
               ${(r.verifiedBy || r.verifiedAt) ? `<p class="text-[10px] text-slate-400">Audit: ${r.verifiedBy || 'Engineer'} • ${r.verifiedAt || '-'}</p>` : ''}
             </div>
-            <div class="flex gap-1">
+            <div class="flex items-center gap-1 shrink-0">
+              ${r.sentToCapa
+                ? `<span class="px-2 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-[10px] font-semibold">ส่งแล้ว (${escapeXml(r.sentToCapa)})</span>`
+                : `<button type="button" onclick="sendRcaItemToCapa('${r.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-semibold transition">ส่งเข้า CAPA</button>`}
               <button onclick="editRca('${r.id}')" class="p-1.5 rounded-lg text-steel-700 hover:bg-steel-100"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
               <button onclick="delRca('${r.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
             </div>
@@ -941,8 +1105,7 @@
         id: id || 'r-' + Date.now(),
         issue: document.getElementById('rcaIssue').value.trim(),
         factor: document.getElementById('rcaFactor').value,
-        type: document.getElementById('rcaType').value,
-        status: document.getElementById('rcaStatus').value || 'Pending',
+        status: document.getElementById('rcaStatus').value || 'Confirmed',
         verifiedBy: document.getElementById('rcaVerifiedBy').value.trim() || 'Engineer',
         verifiedAt: new Date().toLocaleString('th-TH'),
         evidence: document.getElementById('rcaEvidence').value.trim(),
@@ -965,8 +1128,7 @@
       document.getElementById('rcaEditId').value = r.id;
       document.getElementById('rcaIssue').value = r.issue;
       document.getElementById('rcaFactor').value = r.factor;
-      document.getElementById('rcaType').value = r.type;
-      document.getElementById('rcaStatus').value = r.status || 'Pending';
+      document.getElementById('rcaStatus').value = r.status || 'Confirmed';
       document.getElementById('rcaVerifiedBy').value = r.verifiedBy || '';
       document.getElementById('rcaEvidence').value = r.evidence;
       document.getElementById('w1').value = r.w1;
@@ -989,28 +1151,7 @@
     }
 
     // =====================================================================
-    // 6. MODULE 3: IE TOOLS & ADVISOR
-    // =====================================================================
-    function renderIeTools() {
-      const f = document.getElementById('ieLossFilter').value;
-      const list = IE_TOOLS_DATA.filter(x => f === 'ALL' || x.group === f);
-      document.getElementById('ieToolsGrid').innerHTML = list.map(x => `
-        <div class="panel p-5 border-t-4 border-t-steel-700 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-steel-100 text-steel-800">${x.group}</span>
-            <div class="flex gap-1.5 text-[10px] font-bold">
-              <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Impact: ${x.impact}</span>
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">Effort: ${x.effort}</span>
-            </div>
-          </div>
-          <h4 class="text-sm font-bold text-steel-800">${x.tool}</h4>
-          <p class="text-xs text-slate-600 leading-relaxed">${x.desc}</p>
-        </div>
-      `).join('');
-    }
-
-    // =====================================================================
-    // 8. MODULE 5: CAPA TRACKER
+    // 6. MODULE 3: CAPA TRACKER
     // =====================================================================
     function renderCAPA() {
       const badge = {
@@ -1019,7 +1160,7 @@
         'Pending Verify': 'bg-sky-100 text-sky-800',
         'Closed': 'bg-emerald-100 text-emerald-800'
       };
-      document.getElementById('capaBody').innerHTML = state.capa.map(c => `
+      document.getElementById('capaBody').innerHTML = state.capa.length ? state.capa.map(c => `
         <tr class="hover:bg-slate-50">
           <td class="px-3 py-2.5 font-bold text-steel-800">${c.id}</td>
           <td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded bg-slate-100 font-semibold">${c.type}</span></td>
@@ -1033,11 +1174,47 @@
             </select>
           </td>
           <td class="px-3 py-2.5 text-center">
-            <button onclick="delCapa('${c.id}')" class="p-1 rounded text-rose-600 hover:bg-rose-50"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            <div class="flex items-center justify-center gap-1.5">
+              ${c.status !== 'Closed'
+                ? `<button type="button" onclick="selectCapaForPost('${c.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold transition">วัดผล / ปิดงาน</button>`
+                : `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">ปิดแล้ว</span>`}
+              <button onclick="delCapa('${c.id}')" class="p-1 rounded text-rose-600 hover:bg-rose-50"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
           </td>
         </tr>
-      `).join('');
+      `).join('') : `<tr><td colspan="8" class="px-3 py-6 text-center text-slate-400">ยังไม่มีรายการ CAPA — กดส่งมาจากหน้า "2. วิเคราะห์สาเหตุ (RCA)" หรือกด "+ เพิ่ม CAPA เอง"</td></tr>`;
+
+      const pCapaSel = document.getElementById('pCapaId');
+      if (pCapaSel) {
+        const curVal = pCapaSel.value;
+        pCapaSel.innerHTML = state.capa.length
+          ? state.capa.map(c => `<option value="${c.id}">${c.id} — ${c.action.slice(0, 32)}${c.action.length > 32 ? '…' : ''}</option>`).join('')
+          : '<option value="CAPA-MANUAL">ยังไม่มี CAPA (บันทึกทั่วไป)</option>';
+        if (curVal && state.capa.some(c => c.id === curVal)) pCapaSel.value = curVal;
+      }
       safeCreateIcons();
+    }
+
+    function selectCapaForPost(id) {
+      const c = state.capa.find(x => x.id === id);
+      if (!c) return;
+      const pCapa = document.getElementById('pCapaId');
+      if (pCapa) pCapa.value = c.id;
+      const match = `${c.action} ${c.wiRev || ''}`.match(/MC-0[1-5]/i);
+      const pMachine = document.getElementById('pMachine');
+      if (match && pMachine) pMachine.value = match[0].toUpperCase();
+      const form = document.getElementById('postForm');
+      if (form) form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const actEl = document.getElementById('pActual');
+      if (actEl) setTimeout(() => actEl.focus(), 300);
+      toast(`เลือก ${c.id} แล้ว — กรอกยอดผลิตหลังปรับปรุงด้านล่างได้เลย`, 'info');
+    }
+
+    function clearDefaultCapas() {
+      state.capa = [];
+      persist();
+      renderCAPA();
+      toast('ล้างรายการ CAPA แล้ว — สามารถส่งรายการใหม่จากหน้า 2 ได้เลย', 'info');
     }
 
     function addCapaRow(e) {
@@ -1059,6 +1236,13 @@
     }
 
     function updateCapaStatus(id, status) {
+      if (status === 'Closed') {
+        state.capa = state.capa.filter(c => c.id !== id);
+        persist();
+        renderCAPA();
+        toast(`ปิดงาน ${id} และนำออกจากรายการค้างแล้ว`, 'success');
+        return;
+      }
       state.capa = state.capa.map(c => c.id === id ? { ...c, status } : c);
       persist();
       renderCAPA();
@@ -1104,28 +1288,21 @@
       const postRate = (sc / act) * 100;
       const deltaPp = postRate - getBaselineRate();
       const chkScrap = document.getElementById('gateScrap').checked;
-      const chkWi = document.getElementById('gateWi').checked;
       const chkSign = document.getElementById('gateSign').checked;
 
       if (chkScrap && postRate > TARGET_SCRAP) {
         toast(`Closure Gate: Scrap Rate (${postRate.toFixed(2)}%) ยังเกินเป้าหมาย ${TARGET_SCRAP.toFixed(2)}% ไม่สามารถติ๊กผ่านเกณฑ์ได้`, 'error');
         return;
       }
-      const openPrev = state.capa.filter(c => c.type === 'Preventive' && c.status !== 'Closed');
-      if (chkSign && openPrev.length > 0) {
-        toast(`Closure Gate: ยังมี Preventive CAPA (${openPrev.map(c => c.id).join(', ')}) ที่ยังไม่ Closed`, 'error');
-        return;
-      }
-      const gateOk = chkScrap && chkWi && chkSign && postRate <= TARGET_SCRAP && openPrev.length === 0;
+      const gateOk = chkScrap && chkSign && postRate <= TARGET_SCRAP;
+      const capaId = document.getElementById('pCapaId').value.trim();
 
       state.post.unshift({
         id: 'p-' + Date.now(),
-        capaId: document.getElementById('pCapaId').value.trim(),
-        wiRev: document.getElementById('pWiRev').value.trim(),
+        capaId,
         start: document.getElementById('pStart').value,
         end: document.getElementById('pEnd').value,
         machine: document.getElementById('pMachine').value,
-        cost: Number(document.getElementById('pCost').value) || 0,
         actual: act,
         scrap: sc,
         dt: Number(document.getElementById('pDT').value) || 0,
@@ -1134,25 +1311,37 @@
         gateOk,
         signoff: document.getElementById('pSignoff').value.trim()
       });
+
+      if (gateOk && capaId && capaId !== 'CAPA-MANUAL') {
+        state.capa = state.capa.filter(c => c.id !== capaId);
+      }
+
+      // Clear postForm for next entry
+      const today = new Date().toISOString().slice(0, 10);
+      e.target.reset();
+      document.getElementById('pStart').value = today;
+      document.getElementById('pEnd').value = today;
+      document.getElementById('pDT').value = '80';
+      previewPostMath();
+
       persist();
+      renderCAPA();
       renderPost();
-      toast('บันทึกข้อมูลหลังปรับปรุงแล้ว');
+      toast(gateOk ? `ปิดงาน ${capaId} สำเร็จ (บันทึกประวัติและล้างฟอร์มแล้ว)` : 'บันทึกข้อมูลหลังปรับปรุงและล้างฟอร์มแล้ว');
     }
 
     function loadDemoPost() {
-      document.getElementById('pCapaId').value = 'CAPA-02';
-      document.getElementById('pWiRev').value = 'WI-CNC-03 Rev.3';
+      const pCapa = document.getElementById('pCapaId');
+      if (pCapa && pCapa.options.length > 0) pCapa.selectedIndex = 0;
       document.getElementById('pStart').value = '2026-11-21';
       document.getElementById('pEnd').value = '2026-11-27';
       document.getElementById('pMachine').value = 'MC-03';
-      document.getElementById('pCost').value = '18500';
       document.getElementById('pActual').value = '2800';
       document.getElementById('pScrap').value = '22';
       document.getElementById('pDT').value = '80';
       document.getElementById('gateScrap').checked = true;
-      document.getElementById('gateWi').checked = true;
       document.getElementById('gateSign').checked = true;
-      document.getElementById('pSignoff').value = 'วิศวกร IE / หัวหน้า QA';
+      document.getElementById('pSignoff').value = document.getElementById('userBadgeName')?.textContent || 'วิศวกร IE / QA';
       previewPostMath();
     }
 
@@ -1175,14 +1364,12 @@
         <tr class="hover:bg-slate-50">
           <td class="px-3 py-2 font-bold text-steel-800">${r.capaId}</td>
           <td class="px-3 py-2">${r.machine}</td>
-          <td class="px-3 py-2">${r.wiRev}</td>
           <td class="px-3 py-2 text-right font-bold ${r.postRate <= TARGET_SCRAP ? 'text-emerald-600' : 'text-amber-600'}">${r.postRate.toFixed(2)}%</td>
           <td class="px-3 py-2 text-right text-emerald-700">${r.deltaPp >= 0 ? '+' : ''}${r.deltaPp.toFixed(2)} pp</td>
-          <td class="px-3 py-2 text-right">${r.cost.toLocaleString()}</td>
           <td class="px-3 py-2">${r.gateOk ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">PASS</span>' : '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">PENDING</span>'}</td>
           <td class="px-3 py-2">${r.signoff}</td>
         </tr>
-      `).join('') : `<tr><td colspan="8" class="px-3 py-5 text-center text-slate-400">กรอกข้อมูลหลังปรับปรุงทางซ้ายเพื่อแสดงประวัติ</td></tr>`;
+      `).join('') : `<tr><td colspan="6" class="px-3 py-5 text-center text-slate-400">กรอกข้อมูลหลังปรับปรุงทางซ้ายเพื่อแสดงประวัติ</td></tr>`;
 
       destroyChart('ba');
       const machines = ['MC-01', 'MC-02', 'MC-03', 'MC-04', 'MC-05'];
@@ -1229,12 +1416,11 @@
     function renderModule(id) {
       if (id === 'intake') renderIntake();
       if (id === 'rca') renderRCA();
-      if (id === 'tools') renderIeTools();
-      if (id === 'post') renderPost();
+      if (id === 'tools') { renderCAPA(); renderPost(); }
     }
 
     function renderAll() {
-      [renderIntake, renderRCA, renderIeTools, renderCAPA, renderPost].forEach(fn => {
+      [renderIntake, renderRCA, renderCAPA, renderPost].forEach(fn => {
         try { fn(); } catch (e) { console.error(fn.name, e); }
       });
     }
