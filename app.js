@@ -170,6 +170,58 @@
       }
     }
 
+    let backendOnline = false;
+
+    function getAuthToken() {
+      try {
+        const raw = safeSSGet(KEYS.auth);
+        return raw ? JSON.parse(raw).token : null;
+      } catch (_e) { return null; }
+    }
+
+    async function apiCall(url, method = 'GET', body = null) {
+      if (!backendOnline || location.protocol === 'file:') return null;
+      const headers = { 'Content-Type': 'application/json' };
+      const token = getAuthToken();
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+      const res = await fetch(url, {
+        method,
+        headers,
+        body: body ? JSON.stringify(body) : undefined
+      });
+      if (res.status === 401 && !url.includes('/api/auth/login')) {
+        handleLogout();
+        throw new Error('เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่');
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    }
+
+    async function syncFromServer() {
+      if (!backendOnline || !getAuthToken()) return;
+      try {
+        const data = await apiCall('/api/bootstrap');
+        if (!data) return;
+        if (Array.isArray(data.dataset) && data.dataset.length > 0) {
+          state.dataset = data.dataset;
+          state.modeLabel = data.modeLabel || `DB (${data.dataset.length} แถว)`;
+          const sbMode = document.getElementById('sidebarDataMode');
+          if (sbMode) sbMode.textContent = state.modeLabel;
+        }
+        if (data.w41h) state.w41h = data.w41h;
+        if (data.causes) state.causes = data.causes;
+        if (Array.isArray(data.triage)) state.triage = data.triage;
+        if (Array.isArray(data.rca)) state.rca = data.rca;
+        if (Array.isArray(data.capa)) state.capa = data.capa;
+        if (Array.isArray(data.post)) state.post = data.post;
+        autoPopulateRcaFromDataset(state.dataset);
+        renderAll();
+      } catch (err) {
+        console.warn('syncFromServer:', err.message);
+      }
+    }
+
     function persist() {
       safeLSSet(KEYS.rca, state.rca);
       safeLSSet(KEYS.capa, state.capa);
@@ -178,6 +230,15 @@
       safeLSSet(KEYS.w41h, state.w41h);
       safeLSSet(KEYS.causes, state.causes);
       safeLSSet(KEYS.triage, state.triage);
+    }
+
+    function syncMetaToServer() {
+      apiCall('/api/rca/meta', 'PUT', {
+        w41h: state.w41h,
+        causes: state.causes,
+        triage: state.triage,
+        modeLabel: state.modeLabel
+      }).catch(err => console.warn('syncMeta:', err.message));
     }
 
     function applyAuthUI() {
@@ -189,7 +250,8 @@
         return;
       }
       try {
-        const user = JSON.parse(raw);
+        const parsed = JSON.parse(raw);
+        const user = parsed.user || parsed;
         if (loginEl) loginEl.classList.add('hidden');
         if (badgeEl) badgeEl.textContent = `${user.username} (${user.role})`;
         const vBy = document.getElementById('rcaVerifiedBy');
@@ -199,15 +261,40 @@
       }
     }
 
-    function handleLogin(e) {
+    async function handleLogin(e) {
       if (e && e.preventDefault) e.preventDefault();
-      const username = (document.getElementById('loginUser')?.value || '').trim() || 'ie_engineer';
+      const username = (document.getElementById('loginUser')?.value || '').trim();
       const password = document.getElementById('loginPass')?.value || '';
       const role = document.getElementById('loginRole')?.value || 'IE Engineer';
-      if (!password) {
-        toast('กรุณากรอกรหัสผ่าน', 'warn');
+      if (!username || !password) {
+        toast('กรุณากรอกชื่อผู้ใช้และรหัสผ่าน', 'warn');
         return false;
       }
+
+      if (backendOnline) {
+        try {
+          const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            toast(data.error || 'เข้าสู่ระบบไม่สำเร็จ', 'error');
+            return false;
+          }
+          safeSSSet(KEYS.auth, JSON.stringify({ token: data.token, user: data.user }));
+          applyAuthUI();
+          safeCreateIcons();
+          await syncFromServer();
+          toast(`ยินดีต้อนรับ ${data.user.username} (${data.user.role})`, 'success');
+          return false;
+        } catch (err) {
+          toast(`เชื่อมต่อเซิร์ฟเวอร์ไม่ได้: ${err.message}`, 'error');
+          return false;
+        }
+      }
+
       safeSSSet(KEYS.auth, JSON.stringify({ username, role, loginAt: new Date().toISOString() }));
       const loginEl = document.getElementById('loginScreen');
       if (loginEl) loginEl.classList.add('hidden');
@@ -261,6 +348,7 @@
       state.causes = JSON.parse(JSON.stringify(DEFAULT_FISHBONE_CAUSES));
       state.dataset = [...DATASETS.baseline];
       state.modeLabel = 'Baseline 14d';
+      apiCall('/api/reset', 'POST').catch(err => console.warn('reset:', err.message));
       renderAll();
       toast('รีเซ็ตข้อมูลทั้งหมดเรียบร้อย', 'info');
     }
@@ -425,7 +513,7 @@
       state.aiApproval = 'approved';
       const t = state.topAnalysis;
       const engineer = document.getElementById('userBadgeName')?.textContent || 'IE Engineer';
-      state.rca.unshift({
+      const rcaObj = {
         id: 'r-' + Date.now(),
         issue: `[อันดับ 1] ${t.defect} ที่ ${t.machine} (${t.defectQty} ชิ้น / ${t.defectShare}%)`,
         factor: t.factor,
@@ -435,9 +523,9 @@
         evidence: t.cause,
         w1: t.cause,
         w2: '', w3: '', w4: '', w5: ''
-      });
+      };
       const nextId = `CAPA-${String(state.capa.length + 1).padStart(2, '0')}`;
-      state.capa.unshift({
+      const capaObj = {
         id: nextId,
         type: 'Corrective',
         wiRev: `${t.factor} (AI Approved)`,
@@ -445,8 +533,13 @@
         owner: engineer,
         due: new Date().toISOString().slice(0, 10),
         status: 'Open'
-      });
+      };
+      rcaObj.sentToCapa = nextId;
+      state.rca.unshift(rcaObj);
+      state.capa.unshift(capaObj);
       persist();
+      apiCall('/api/rca', 'POST', rcaObj).catch(() => {});
+      apiCall('/api/capa', 'POST', capaObj).catch(() => {});
       renderRCA();
       renderCAPA();
       toast(`อนุมัติผลวิเคราะห์อันดับ 1 และส่งเข้า ${nextId} แล้ว`);
@@ -518,7 +611,7 @@
         return;
       }
       const nextId = `CAPA-${String(state.capa.length + 1).padStart(2, '0')}`;
-      state.capa.unshift({
+      const capaObj = {
         id: nextId,
         type: 'Corrective',
         wiRev: `${r.factor} (จาก RCA)`,
@@ -526,9 +619,12 @@
         owner: r.verifiedBy || document.getElementById('userBadgeName')?.textContent || 'IE Engineer',
         due: new Date().toISOString().slice(0, 10),
         status: 'Open'
-      });
+      };
+      state.capa.unshift(capaObj);
       r.sentToCapa = nextId;
       persist();
+      apiCall('/api/capa', 'POST', capaObj).catch(() => {});
+      apiCall('/api/rca', 'POST', r).catch(() => {});
       renderRCA();
       renderCAPA();
       toast(`สร้าง ${nextId} จากรายการ RCA เรียบร้อย`);
@@ -735,6 +831,7 @@
         howMuch: document.getElementById('w4HowMuch').value.trim()
       };
       persist();
+      syncMetaToServer();
       renderGembaTriage();
       toast('บันทึกข้อมูล 4W1H และอัปเดตเป้าการตรวจแล้ว');
     }
@@ -758,6 +855,7 @@
       if (!state.causes[state.activeFactor]) state.causes[state.activeFactor] = [];
       state.causes[state.activeFactor].push(val);
       persist();
+      syncMetaToServer();
       renderRCA();
       toast(`เพิ่มสาเหตุย่อยในหมวด ${state.activeFactor} แล้ว`);
     }
@@ -766,6 +864,7 @@
       if (!state.causes[factor]) return;
       state.causes[factor].splice(idx, 1);
       persist();
+      syncMetaToServer();
       renderRCA();
       toast(`ลบสาเหตุย่อยจากหมวด ${factor} แล้ว`, 'warn');
     }
@@ -880,6 +979,7 @@
       }
       state.triage[idx] = !state.triage[idx];
       persist();
+      syncMetaToServer();
       renderGembaTriage();
     }
 
@@ -1117,6 +1217,7 @@
       };
       state.rca = id ? state.rca.map(x => x.id === id ? item : x) : [item, ...state.rca];
       persist();
+      apiCall('/api/rca', 'POST', item).catch(err => console.warn('saveRca:', err.message));
       resetRcaForm();
       renderRCA();
       toast('บันทึก 5-Why พร้อมหลักฐานแล้ว');
@@ -1141,6 +1242,7 @@
     function delRca(id) {
       state.rca = state.rca.filter(x => x.id !== id);
       persist();
+      apiCall(`/api/rca/${encodeURIComponent(id)}`, 'DELETE').catch(err => console.warn('delRca:', err.message));
       renderRCA();
       toast('ลบรายการ RCA แล้ว', 'warn');
     }
@@ -1213,13 +1315,14 @@
     function clearDefaultCapas() {
       state.capa = [];
       persist();
+      apiCall('/api/capa', 'DELETE').catch(() => {});
       renderCAPA();
       toast('ล้างรายการ CAPA แล้ว — สามารถส่งรายการใหม่จากหน้า 2 ได้เลย', 'info');
     }
 
     function addCapaRow(e) {
       e.preventDefault();
-      state.capa.unshift({
+      const capaObj = {
         id: `CAPA-${String(state.capa.length + 1).padStart(2, '0')}`,
         type: document.getElementById('cpType').value,
         wiRev: document.getElementById('cpWiRev').value.trim() || '-',
@@ -1227,8 +1330,10 @@
         owner: document.getElementById('cpOwner').value.trim(),
         due: document.getElementById('cpDue').value,
         status: 'Open'
-      });
+      };
+      state.capa.unshift(capaObj);
       persist();
+      apiCall('/api/capa', 'POST', capaObj).catch(() => {});
       e.target.reset();
       document.getElementById('capaAddForm').classList.add('hidden');
       renderCAPA();
@@ -1239,12 +1344,14 @@
       if (status === 'Closed') {
         state.capa = state.capa.filter(c => c.id !== id);
         persist();
+        apiCall(`/api/capa/${encodeURIComponent(id)}`, 'PATCH', { status }).catch(() => {});
         renderCAPA();
         toast(`ปิดงาน ${id} และนำออกจากรายการค้างแล้ว`, 'success');
         return;
       }
       state.capa = state.capa.map(c => c.id === id ? { ...c, status } : c);
       persist();
+      apiCall(`/api/capa/${encodeURIComponent(id)}`, 'PATCH', { status }).catch(() => {});
       renderCAPA();
       toast(`อัปเดต ${id} เป็น ${status}`, 'info');
     }
@@ -1252,6 +1359,7 @@
     function delCapa(id) {
       state.capa = state.capa.filter(c => c.id !== id);
       persist();
+      apiCall(`/api/capa/${encodeURIComponent(id)}`, 'DELETE').catch(() => {});
       renderCAPA();
       toast('ลบ CAPA แล้ว', 'warn');
     }
@@ -1297,7 +1405,7 @@
       const gateOk = chkScrap && chkSign && postRate <= TARGET_SCRAP;
       const capaId = document.getElementById('pCapaId').value.trim();
 
-      state.post.unshift({
+      const postObj = {
         id: 'p-' + Date.now(),
         capaId,
         start: document.getElementById('pStart').value,
@@ -1310,7 +1418,9 @@
         deltaPp,
         gateOk,
         signoff: document.getElementById('pSignoff').value.trim()
-      });
+      };
+      state.post.unshift(postObj);
+      apiCall('/api/post-improvements', 'POST', postObj).catch(() => {});
 
       if (gateOk && capaId && capaId !== 'CAPA-MANUAL') {
         state.capa = state.capa.filter(c => c.id !== capaId);
@@ -1578,6 +1688,7 @@
       document.getElementById('intakeValidationBadge').textContent = `Validation Gate Approved: ${state.dataset.length} แถว`;
       document.getElementById('validationGateBox').classList.add('hidden');
       autoPopulateRcaFromDataset(state.dataset);
+      apiCall('/api/production/import', 'POST', { rows: state.dataset, modeLabel: state.modeLabel }).catch(() => {});
       renderIntake();
       renderRCA();
       toast(`อนุมัติและนำเข้า ${state.dataset.length} แถวเรียบร้อย (อัปเดต 4W1H อัตโนมัติ)`);
@@ -1630,7 +1741,7 @@
       reader.readAsText(file, 'utf-8');
     }
 
-    function initApp() {
+    async function initApp() {
       const today = new Date().toISOString().slice(0, 10);
       const pStart = document.getElementById('pStart');
       const pEnd = document.getElementById('pEnd');
@@ -1638,9 +1749,23 @@
       if (pStart) pStart.value = today;
       if (pEnd) pEnd.value = today;
       if (cpDue) cpDue.value = today;
+
+      if (location.protocol !== 'file:') {
+        try {
+          const r = await fetch('/api/health');
+          if (r.ok) {
+            const info = await r.json();
+            if (info && info.status === 'ok') backendOnline = true;
+          }
+        } catch (_e) {}
+      }
+
       applyAuthUI();
       safeCreateIcons();
       renderAll();
+      if (backendOnline && getAuthToken()) {
+        await syncFromServer();
+      }
     }
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', initApp);
