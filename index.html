@@ -90,24 +90,20 @@
         <div class="flex justify-between"><span class="text-slate-400">โหมดข้อมูล:</span><span id="sidebarDataMode" class="text-sky-300 font-medium">Baseline 14d</span></div>
       </div>
 
-      <!-- 4 Navigation Modules -->
+      <!-- 3 Navigation Modules -->
       <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
-        <p class="px-3 pt-1 pb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">4 โมดูลวิศวกรรมอุตสาหการ</p>
+        <p class="px-3 pt-1 pb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">3 ขั้นตอนทำงานจริง</p>
         <button data-mod="intake" class="nav-btn active w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-left">
           <i data-lucide="database" class="w-4 h-4 shrink-0"></i>
-          <span>1. Data Intake &amp; Overview</span>
+          <span>1. นำเข้าข้อมูล &amp; ภาพรวม</span>
         </button>
         <button data-mod="rca" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-left text-slate-300">
           <i data-lucide="git-merge" class="w-4 h-4 shrink-0"></i>
-          <span>2. 4W1H &amp; Fishbone</span>
+          <span>2. วิเคราะห์สาเหตุ (RCA)</span>
         </button>
         <button data-mod="tools" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-left text-slate-300">
-          <i data-lucide="wrench" class="w-4 h-4 shrink-0"></i>
-          <span>3. IE Tools &amp; CAPA</span>
-        </button>
-        <button data-mod="post" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-left text-slate-300">
-          <i data-lucide="trending-up" class="w-4 h-4 shrink-0"></i>
-          <span>4. Post-Improvement Entry</span>
+          <i data-lucide="clipboard-check" class="w-4 h-4 shrink-0"></i>
+          <span>3. CAPA &amp; วัดผลหลังแก้</span>
         </button>
       </nav>
 
@@ -160,19 +156,16 @@
           </div>
         </div>
 
-        <!-- Top 4-Tab Navigation Bar -->
-        <nav aria-label="4 โมดูลหลัก" class="inline-flex items-center gap-1 bg-slate-100/90 p-1 rounded-xl border border-slate-200/80 overflow-x-auto max-w-full">
+        <!-- Top 3-Tab Navigation Bar -->
+        <nav aria-label="3 ขั้นตอนหลัก" class="inline-flex items-center gap-1 bg-slate-100/90 p-1 rounded-xl border border-slate-200/80 overflow-x-auto max-w-full">
           <button type="button" data-mod="intake" class="top-tab active shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold">
-            1. Intake &amp; Overview
+            1. นำเข้าข้อมูล &amp; ภาพรวม
           </button>
           <button type="button" data-mod="rca" class="top-tab shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold">
-            2. 4W1H &amp; Fishbone
+            2. วิเคราะห์สาเหตุ (RCA)
           </button>
           <button type="button" data-mod="tools" class="top-tab shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold">
-            3. IE Tools &amp; CAPA
-          </button>
-          <button type="button" data-mod="post" class="top-tab shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold">
-            4. Post-Improvement Entry
+            3. CAPA &amp; วัดผลหลังแก้
           </button>
         </nav>
       </header>
@@ -371,170 +364,147 @@
         </section>
 
         <!-- ============================================================= -->
-        <!-- MODULE 2: 4W1H & FISHBONE -->
+        <!-- MODULE 2: 4W1H & FISHBONE (SIMPLIFIED TOP-DEFECT FOCUS) -->
         <!-- ============================================================= -->
         <section id="mod-rca" class="module-view hidden space-y-5">
-          <!-- Collapsible Controls for Descriptions -->
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-semibold text-slate-600">เครื่องมือควบคุมมุมมองรายละเอียด</span>
-            <div class="flex gap-2">
-              <button type="button" onclick="toggleDetail('factHypGrid', this)" class="px-3 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-xs font-medium text-steel-800">ซ่อนความหมาย Fact / Hypothesis</button>
-              <button type="button" onclick="toggleDetail('w41hBody', this)" class="px-3 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-xs font-medium text-steel-800">ซ่อนกรอบ 4W1H</button>
-            </div>
-          </div>
 
-          <!-- Data-Driven Top Findings (Pareto 80/20) -->
-          <div class="panel p-5 space-y-3 border-l-4 border-l-steel-700">
+          <!-- 1. AI Auto-Analysis of Highest Scrap/Defect + Approve/Edit/Reject Gate -->
+          <div class="panel p-5 border-l-4 border-l-rose-500 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 class="text-sm font-bold text-steel-900">สรุปประเด็นวิกฤตอัตโนมัติจากไฟล์ (Pareto 80/20 &amp; Data-Driven 6M)</h3>
-                <p class="text-xs text-slate-500">วิเคราะห์จากข้อมูลจริงในโมดูล 1 — เลือกส่งเข้า CAPA ทันที (Fast-Track) หรือเจาะลึก 5-Why เฉพาะเคสซับซ้อน</p>
+                <h3 class="text-sm font-bold text-steel-900">ผลวิเคราะห์สาเหตุของเสียที่สูงที่สุดจากเอกสาร (AI Auto-Analysis)</h3>
+                <p class="text-xs text-slate-500">วิเคราะห์อันดับ 1 จากไฟล์ข้อมูลอัตโนมัติ — เลือก <strong>อนุมัติ</strong>, <strong>ปรับแก้ไข</strong> หรือ <strong>ไม่อนุมัติ</strong></p>
               </div>
-              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-steel-100 text-steel-800">Auto-Analyzed</span>
+              <span id="aiApprovalBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-800">รออนุมัติจากวิศวกร</span>
             </div>
-            <div id="autoInsightsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+            <div id="topDefectHeroBox" class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3"></div>
           </div>
 
-          <!-- Fact vs Hypothesis Banner -->
-          <div id="factHypGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="panel p-4 border-l-4 border-l-steel-700">
-              <div class="flex items-center gap-2 text-xs font-bold text-steel-800 uppercase mb-1">
-                <i data-lucide="check-square" class="w-4 h-4 text-steel-700"></i> Fact (ข้อเท็จจริงจากข้อมูล/วัดจริง)
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                MC-03 มี Scrap Rate สูงสุดและ Coolant 29.1–29.9°C; Shift B มีความแปรปรวนสูงกว่า Shift A; LOT-ST41-03 สัมพันธ์กับ Burr_Edge และ Length_Short; MC-04 มี Drift ช่วงปลายงวด (8–14 พ.ย.)
-              </p>
-            </div>
-            <div class="panel p-4 border-l-4 border-l-amber-500">
-              <div class="flex items-center gap-2 text-xs font-bold text-amber-800 uppercase mb-1">
-                <i data-lucide="help-circle" class="w-4 h-4 text-amber-600"></i> Hypothesis (ห้ามเคาะว่าเป็นที่เครื่องจักรเพียงอย่างเดียว)
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                ปรับน้ำหนักสมมติฐาน (Contribution Weight) ทั้ง 6 ก้างปลาแบบอิสระโดย <strong>ไม่บังคับรวม 100% ที่ Machine</strong> แล้วตรวจ Gemba/Gage R&amp;R/WI ก่อนย้ายเข้า CAPA
-              </p>
-            </div>
-          </div>
-
-          <!-- Interactive 4W1H Problem Framing Cards -->
+          <!-- 2. Compact 4W1H Summary (Auto-filled from File) -->
           <div class="panel p-5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 class="text-sm font-bold text-steel-800">4W1H Problem Framing (กรอบตั้งต้นก่อนผูกก้างปลา)</h3>
-                <p class="text-xs text-slate-500">แก้ไขได้และบันทึกอัตโนมัติใน localStorage</p>
+                <h3 class="text-sm font-bold text-steel-800">สรุปปัญหา 4W1H (ดึงจากไฟล์อัตโนมัติ)</h3>
+                <p class="text-xs text-slate-500">แก้ไขเพิ่มเติมได้ตามหน้างาน</p>
               </div>
-              <button type="button" onclick="saveW41h()" class="px-3 py-1.5 rounded-lg bg-steel-800 text-white text-xs font-semibold">บันทึก 4W1H</button>
+              <button type="button" onclick="saveW41h()" class="px-3 py-1.5 rounded-lg bg-steel-800 hover:bg-steel-700 text-white text-xs font-semibold">บันทึก 4W1H</button>
             </div>
             <div id="w41hBody" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <label class="font-bold text-steel-800 block mb-1">What (เกิดอะไรขึ้น)</label>
-                <textarea id="w4What" rows="3" class="w-full p-2 rounded-lg border border-slate-300 bg-white">OD_Oversize, Surface_Roughness, Burr_Edge และ Length_Short เกินเป้า 1.20%</textarea>
+                <label class="font-bold text-steel-800 block mb-1">What (ของเสียหลัก)</label>
+                <textarea id="w4What" rows="2" class="w-full p-2 rounded-lg border border-slate-300 bg-white"></textarea>
               </div>
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <label class="font-bold text-steel-800 block mb-1">Where (เกิดที่ไหน)</label>
-                <textarea id="w4Where" rows="3" class="w-full p-2 rounded-lg border border-slate-300 bg-white">MC-03 สูงสุด, MC-04 Drift หลัง 8 พ.ย., ลามไปจุดตรวจ QC &amp; บาร์ LOT-ST41-03</textarea>
+                <label class="font-bold text-steel-800 block mb-1">Where (เครื่องจักรหลัก)</label>
+                <textarea id="w4Where" rows="2" class="w-full p-2 rounded-lg border border-slate-300 bg-white"></textarea>
               </div>
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <label class="font-bold text-steel-800 block mb-1">When (เกิดเมื่อไร)</label>
-                <textarea id="w4When" rows="3" class="w-full p-2 rounded-lg border border-slate-300 bg-white">1–14 พ.ย. 2026 โดยเฉพาะ Shift B และช่วงท้ายของการเดินเครื่องต่อเนื่อง</textarea>
+                <label class="font-bold text-steel-800 block mb-1">When (ช่วงเวลา / กะ)</label>
+                <textarea id="w4When" rows="2" class="w-full p-2 rounded-lg border border-slate-300 bg-white"></textarea>
               </div>
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <label class="font-bold text-steel-800 block mb-1">Who (ใครเกี่ยวข้อง)</label>
-                <textarea id="w4Who" rows="3" class="w-full p-2 rounded-lg border border-slate-300 bg-white">Operator Shift A/B, Setup/PM Tech, QC Inspector, Material Handler, IE</textarea>
+                <label class="font-bold text-steel-800 block mb-1">Who (ผู้เกี่ยวข้อง)</label>
+                <textarea id="w4Who" rows="2" class="w-full p-2 rounded-lg border border-slate-300 bg-white"></textarea>
               </div>
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <label class="font-bold text-steel-800 block mb-1">How Much (ผลกระทบเท่าไร)</label>
-                <textarea id="w4HowMuch" rows="3" class="w-full p-2 rounded-lg border border-slate-300 bg-white">Scrap Rate สูงกว่า 1.20% พร้อม Downtime สะสมจาก Sensor_Alarm และ Tool Change</textarea>
+                <label class="font-bold text-steel-800 block mb-1">How Much (ผลกระทบ)</label>
+                <textarea id="w4HowMuch" rows="2" class="w-full p-2 rounded-lg border border-slate-300 bg-white"></textarea>
               </div>
             </div>
           </div>
 
-          <!-- Interactive 6-Bone SVG Fishbone (Ishikawa) Diagram + Multi-Factor Weights -->
+          <!-- 3. Clean Interactive 6M Fishbone -->
           <div class="panel p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 class="text-sm font-bold text-steel-800">Interactive Fishbone / Ishikawa Diagram (6 ก้างปลา: ห้ามเคาะ Machine เดี่ยว)</h3>
-                <p id="fishboneBalanceNote" class="text-xs text-slate-500">คลิกที่ก้างปลาหรือแถบน้ำหนักเพื่อดูสาเหตุย่อยและปรับสัดส่วนสมมติฐาน</p>
+                <h3 class="text-sm font-bold text-steel-800">แผนภาพก้างปลา (Fishbone 6M)</h3>
+                <p id="fishboneBalanceNote" class="text-xs text-slate-500">คลิกที่ก้างปลาหรือปุ่มหมวดด้านล่างเพื่อดูและเพิ่มสาเหตุย่อย</p>
               </div>
-              <span id="machineDominanceAlert" class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">Balanced Multi-Factor View</span>
+              <span id="machineDominanceAlert" class="hidden"></span>
             </div>
 
             <div class="w-full overflow-x-auto bg-slate-50 rounded-xl border border-slate-200 p-2">
               <svg id="fishboneSvg" viewBox="0 0 980 420" class="w-full min-w-[780px] h-auto" role="img" aria-label="แผนภาพก้างปลา 6 ปัจจัย">
-                <!-- Spine -->
                 <line x1="65" y1="210" x2="775" y2="210" stroke="#1F3864" stroke-width="5" stroke-linecap="round" />
-                <!-- Effect Head -->
                 <rect x="775" y="168" width="185" height="84" rx="12" fill="#16283E" />
                 <text x="867" y="198" text-anchor="middle" fill="#E0F2FE" font-size="12" font-weight="700">EFFECT (Scrap &gt; 1.20%)</text>
-                <text x="867" y="219" text-anchor="middle" fill="#FFFFFF" font-size="11">MC-01..05 Multi-Factor</text>
-                <text x="867" y="238" text-anchor="middle" fill="#FDE68A" font-size="10">Not Machine-Only</text>
+                <text x="867" y="219" text-anchor="middle" fill="#FFFFFF" font-size="11">MC-01..05 Root Cause</text>
+                <text x="867" y="238" text-anchor="middle" fill="#FDE68A" font-size="10">6M Analysis</text>
 
-                <!-- Top Bones: Man, Machine, Material -->
                 <g class="bone-node" onclick="selectFishbone('Man')">
                   <line x1="210" y1="210" x2="140" y2="56" stroke="#2F5597" stroke-width="3.5" />
                   <rect x="65" y="18" width="150" height="36" rx="8" fill="#2F5597" />
-                  <text id="svgLblMan" x="140" y="40" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Man (20%)</text>
+                  <text id="svgLblMan" x="140" y="40" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Man</text>
                 </g>
                 <g id="svgSubMan"></g>
 
                 <g class="bone-node" onclick="selectFishbone('Machine')">
                   <line x1="450" y1="210" x2="380" y2="56" stroke="#E11D48" stroke-width="3.5" />
                   <rect x="305" y="18" width="150" height="36" rx="8" fill="#E11D48" />
-                  <text id="svgLblMachine" x="380" y="40" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Machine (30%)</text>
+                  <text id="svgLblMachine" x="380" y="40" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Machine</text>
                 </g>
                 <g id="svgSubMachine"></g>
 
                 <g class="bone-node" onclick="selectFishbone('Material')">
                   <line x1="690" y1="210" x2="620" y2="56" stroke="#D97706" stroke-width="3.5" />
                   <rect x="545" y="18" width="155" height="36" rx="8" fill="#D97706" />
-                  <text id="svgLblMaterial" x="622" y="40" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Material (20%)</text>
+                  <text id="svgLblMaterial" x="622" y="40" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Material</text>
                 </g>
                 <g id="svgSubMaterial"></g>
 
-                <!-- Bottom Bones: Method, Measurement, Environment -->
                 <g class="bone-node" onclick="selectFishbone('Method')">
                   <line x1="210" y1="210" x2="140" y2="364" stroke="#0F766E" stroke-width="3.5" />
                   <rect x="65" y="366" width="154" height="36" rx="8" fill="#0F766E" />
-                  <text id="svgLblMethod" x="142" y="388" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Method (12%)</text>
+                  <text id="svgLblMethod" x="142" y="388" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Method</text>
                 </g>
                 <g id="svgSubMethod"></g>
 
                 <g class="bone-node" onclick="selectFishbone('Measurement')">
                   <line x1="450" y1="210" x2="380" y2="364" stroke="#4338CA" stroke-width="3.5" />
                   <rect x="295" y="366" width="175" height="36" rx="8" fill="#4338CA" />
-                  <text id="svgLblMeasurement" x="382" y="388" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Measurement (10%)</text>
+                  <text id="svgLblMeasurement" x="382" y="388" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Measurement</text>
                 </g>
                 <g id="svgSubMeasurement"></g>
 
                 <g class="bone-node" onclick="selectFishbone('Environment')">
                   <line x1="690" y1="210" x2="620" y2="364" stroke="#475569" stroke-width="3.5" />
                   <rect x="535" y="366" width="170" height="36" rx="8" fill="#475569" />
-                  <text id="svgLblEnvironment" x="620" y="388" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Environment (8%)</text>
+                  <text id="svgLblEnvironment" x="620" y="388" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Environment</text>
                 </g>
                 <g id="svgSubEnvironment"></g>
               </svg>
             </div>
 
-            <!-- Multi-Factor Contribution Weight Sliders -->
-            <div id="fishboneWeightsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
-
-            <!-- Selected Bone Detail & Editable Sub-Causes -->
+            <div id="fishboneWeightsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
             <div id="m41hBox" class="p-4 rounded-xl bg-steel-100/70 border border-steel-700/20 text-xs text-slate-700 space-y-3"></div>
           </div>
 
-          <!-- Fast-Track / 5-Why Builder + Saved Records -->
+          <!-- 4. Gemba Triage Order (Step-by-Step Root Cause Verification) -->
+          <div class="panel p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-steel-900">ลำดับการลงหน้างานตรวจ Root Cause จริง (จากง่าย/เร็ว &rarr; หยุดเครื่อง)</h3>
+                <p class="text-xs text-slate-500">ตัวเลขในไฟล์เป็นเพียง "อาการ" — ไล่ตรวจตาม 4 ขั้นนี้ก่อนสรุปสาเหตุจริง (เชื่อมข้อมูลเป้าจาก 4W1H อัตโนมัติ)</p>
+              </div>
+              <span id="triageProgressBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-steel-100 text-steel-800">ตรวจแล้ว 0 / 4 ขั้น</span>
+            </div>
+            <div id="gembaTriageGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+          </div>
+
+          <!-- 5. Simple RCA Form & Saved List -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <form id="rcaForm" onsubmit="saveRcaItem(event)" class="lg:col-span-5 panel p-5 space-y-3">
               <input type="hidden" id="rcaEditId" />
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="text-sm font-bold text-steel-800">บันทึก RCA (Fast-Track / 5-Why)</h3>
+                <h3 class="text-sm font-bold text-steel-800">บันทึกสาเหตุ (RCA)</h3>
                 <div class="inline-flex bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-[11px] font-semibold">
-                  <button type="button" id="btnModeFast" onclick="setRcaMode('fast')" class="px-2.5 py-1 rounded-md bg-white text-steel-900 shadow-sm">Fast-Track</button>
-                  <button type="button" id="btnModeDeep" onclick="setRcaMode('deep')" class="px-2.5 py-1 rounded-md text-slate-500">5-Why เต็มรูป</button>
+                  <button type="button" id="btnModeFast" onclick="setRcaMode('fast')" class="px-2.5 py-1 rounded-md bg-white text-steel-900 shadow-sm">แบบย่อ (เร็ว)</button>
+                  <button type="button" id="btnModeDeep" onclick="setRcaMode('deep')" class="px-2.5 py-1 rounded-md text-slate-500">5-Why</button>
                 </div>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">ประเด็นปัญหา (Problem Statement)</label>
-                <input type="text" id="rcaIssue" required placeholder="เช่น MC-03 OD_Oversize &amp; Surface_Roughness" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1">ประเด็นปัญหา</label>
+                <input type="text" id="rcaIssue" required placeholder="เช่น MC-03 OD_Oversize สูงสุด" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
               </div>
               <div class="grid grid-cols-2 gap-2.5">
                 <div>
@@ -549,51 +519,43 @@
                   </select>
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">ประเภทข้อความ</label>
-                  <select id="rcaType" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
-                    <option value="Hypothesis (รอตรวจ Gemba)">Hypothesis (รอตรวจ Gemba)</option>
-                    <option value="Fact Verified">Fact Verified</option>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">สถานะอนุมัติ</label>
+                  <select id="rcaStatus" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white font-semibold">
+                    <option value="Confirmed">Confirmed (อนุมัติ)</option>
+                    <option value="Pending">Pending (รออนุมัติ)</option>
+                    <option value="Rejected">Rejected (ไม่อนุมัติ)</option>
                   </select>
                 </div>
               </div>
               <div class="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">สถานะการยืนยัน (Human-in-the-loop)</label>
-                  <select id="rcaStatus" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white font-semibold">
-                    <option value="Pending">Pending (รอตรวจสอบ)</option>
-                    <option value="Confirmed">Confirmed (ยืนยันแล้ว)</option>
-                    <option value="Rejected">Rejected (ปฏิเสธ)</option>
-                  </select>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">หลักฐานอ้างอิง</label>
+                  <input type="text" id="rcaEvidence" required placeholder="เช่น Coolant 29.9°C" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">ผู้ตรวจสอบ (Engineer)</label>
-                  <input type="text" id="rcaVerifiedBy" placeholder="เช่น วิศวกร IE / QA" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">ผู้ตรวจสอบ</label>
+                  <input type="text" id="rcaVerifiedBy" placeholder="ชื่อวิศวกร" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
                 </div>
               </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Evidence Reference (หลักฐานอ้างอิงบังคับ)</label>
-                <input type="text" id="rcaEvidence" required placeholder="เช่น Log 2026-11-12 Coolant 29.9°C, Gage R&amp;R, WI-CNC-03" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
-              </div>
               <div id="fiveWhyFields" class="hidden space-y-2">
-                <input type="text" id="w1" placeholder="Why 1: อาการ/ความเบี่ยงเบนที่พบ" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
+                <input type="text" id="w1" placeholder="Why 1: อาการที่พบ" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
                 <input type="text" id="w2" placeholder="Why 2: สาเหตุระดับกระบวนการ" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
-                <input type="text" id="w3" placeholder="Why 3: สาเหตุระดับเครื่องมือ/มาตรฐาน/การวัด" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
+                <input type="text" id="w3" placeholder="Why 3: สาเหตุระดับเครื่องมือ/การวัด" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
                 <input type="text" id="w4" placeholder="Why 4: สาเหตุระดับระบบ (ถ้ามี)" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
-                <textarea id="w5" rows="2" placeholder="Why 5 (สมมติฐานที่ต้องยืนยันด้วยหลักฐาน)" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs"></textarea>
+                <textarea id="w5" rows="2" placeholder="Why 5: ต้นตอที่แท้จริง" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs"></textarea>
               </div>
               <div id="fastTrackNote" class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-800">
-                โหมด <strong>Fast-Track</strong>: กรอกเฉพาะประเด็นปัญหา + ปัจจัย 6M + หลักฐาน แล้วบันทึกหรือส่งเข้า CAPA ได้ทันที (ไม่ต้องกรอก 5-Why)
+                กรอกแค่ <strong>ประเด็นปัญหา + 6M + หลักฐาน</strong> แล้วกดบันทึกหรือส่งเข้า CAPA ได้ทันที
               </div>
               <div class="flex gap-2 pt-1">
                 <button type="submit" class="flex-1 bg-steel-800 hover:bg-steel-700 text-white text-xs font-semibold py-2.5 rounded-xl transition">บันทึก RCA</button>
-                <button type="button" onclick="sendFormToCapa()" class="px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">ส่งเข้า CAPA</button>
                 <button type="button" onclick="resetRcaForm()" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-600">ล้าง</button>
               </div>
             </form>
 
             <div class="lg:col-span-7 panel p-5 flex flex-col">
               <div class="flex items-center justify-between mb-3">
-                <h3 class="text-sm font-bold text-steel-800">รายการวิเคราะห์ที่บันทึกไว้</h3>
+                <h3 class="text-sm font-bold text-steel-800">รายการสาเหตุที่บันทึกไว้</h3>
                 <span id="rcaCount" class="text-xs px-2.5 py-0.5 rounded-full bg-steel-100 text-steel-800 font-semibold">0</span>
               </div>
               <div id="rcaList" class="space-y-3 overflow-y-auto max-h-[590px] pr-1"></div>
@@ -602,43 +564,32 @@
         </section>
 
         <!-- ============================================================= -->
-        <!-- MODULE 3: IE TOOLS & CAPA -->
+        <!-- MODULE 3: CAPA TRACKER & POST-IMPROVEMENT (MERGED) -->
         <!-- ============================================================= -->
-        <section id="mod-tools" class="module-view hidden space-y-5">
-          <div class="panel p-5 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 class="text-base font-bold text-steel-800">IE Tools Mapping &amp; System Improvement Advisor</h3>
-              <p class="text-xs text-slate-500">จับคู่รูปแบบของเสีย/Downtime กับ Pareto, Stratification, Gage R&amp;R, SPC, Yamazumi, SMED และ Poka-Yoke</p>
-            </div>
-            <select id="ieLossFilter" onchange="renderIeTools()" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
-              <option value="ALL">ทุกกลุ่มความสูญเสีย</option>
-              <option value="Thermal / Drift">Thermal / Drift (MC-03, MC-04)</option>
-              <option value="Shift Gap">Shift Gap (Shift A vs B)</option>
-              <option value="Material Lot">Material Lot (ST41-03)</option>
-              <option value="Changeover / DT">Changeover / Downtime</option>
-            </select>
-          </div>
-          <div id="ieToolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-
+        <section id="mod-tools" class="module-view hidden space-y-6">
+          <!-- Part A: CAPA Tracker -->
           <div class="panel p-5">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
-                <h3 class="text-base font-bold text-steel-800">CAPA Tracker (Containment / Corrective / Preventive)</h3>
-                <p class="text-xs text-slate-500">ติดตามมาตรการแก้เฉพาะหน้า แก้ที่ราก และป้องกันลามไปเครื่องอื่น/WI ฉบับใหม่</p>
+                <h3 class="text-base font-bold text-steel-800">ตารางติดตามงานแก้ไข (CAPA Tracker)</h3>
+                <p class="text-xs text-slate-500">รายการที่ส่งมาจากหน้าวิเคราะห์สาเหตุ (RCA) — ติดตามผู้รับผิดชอบ กำหนดเสร็จ และสถานะ</p>
               </div>
-              <button type="button" onclick="document.getElementById('capaAddForm').classList.toggle('hidden')" class="px-4 py-2 rounded-xl bg-steel-800 hover:bg-steel-700 text-white text-xs font-semibold flex items-center gap-1.5">
-                <i data-lucide="plus" class="w-4 h-4"></i> เพิ่ม CAPA Action
-              </button>
+              <div class="flex gap-2">
+                <button type="button" onclick="clearDefaultCapas()" class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-medium">ล้างรายการทั้งหมด</button>
+                <button type="button" onclick="document.getElementById('capaAddForm').classList.toggle('hidden')" class="px-4 py-2 rounded-xl bg-steel-800 hover:bg-steel-700 text-white text-xs font-semibold flex items-center gap-1.5">
+                  <i data-lucide="plus" class="w-4 h-4"></i> เพิ่ม CAPA เอง
+                </button>
+              </div>
             </div>
 
             <form id="capaAddForm" onsubmit="addCapaRow(event)" class="hidden mb-4 p-4 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
               <select id="cpType" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
-                <option value="Containment">Containment</option>
-                <option value="Corrective">Corrective</option>
-                <option value="Preventive">Preventive</option>
+                <option value="Containment">Containment (แก้เฉพาะหน้า)</option>
+                <option value="Corrective">Corrective (แก้ที่ราก)</option>
+                <option value="Preventive">Preventive (ป้องกันเกิดซ้ำ)</option>
               </select>
-              <input type="text" id="cpWiRev" placeholder="WI_Rev เช่น WI-CNC-03 Rev.3" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white" />
-              <input type="text" id="cpAction" required placeholder="รายละเอียดมาตรการ" class="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white" />
+              <input type="text" id="cpWiRev" placeholder="เครื่อง / 6M เช่น MC-03 (Machine)" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white" />
+              <input type="text" id="cpAction" required placeholder="รายละเอียดมาตรการแก้ไข" class="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white" />
               <input type="text" id="cpOwner" required placeholder="ผู้รับผิดชอบ" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white" />
               <div class="flex gap-1.5">
                 <input type="date" id="cpDue" required class="w-full px-2 py-2 rounded-lg border border-slate-300 text-xs bg-white" />
@@ -652,7 +603,7 @@
                   <tr>
                     <th class="px-3 py-2.5">ID</th>
                     <th class="px-3 py-2.5">ประเภท</th>
-                    <th class="px-3 py-2.5">WI_Rev</th>
+                    <th class="px-3 py-2.5">แหล่งที่มา / 6M</th>
                     <th class="px-3 py-2.5">รายละเอียดมาตรการ</th>
                     <th class="px-3 py-2.5">ผู้รับผิดชอบ</th>
                     <th class="px-3 py-2.5">กำหนดเสร็จ</th>
@@ -664,42 +615,25 @@
               </table>
             </div>
           </div>
-        </section>
 
-        <!-- ============================================================= -->
-        <!-- MODULE 5: POST-IMPROVEMENT ENTRY -->
-        <!-- ============================================================= -->
-        <section id="mod-post" class="module-view hidden space-y-6">
+          <!-- Part B: Post-Improvement Entry & Before/After -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <form id="postForm" onsubmit="savePostEntry(event)" class="lg:col-span-5 panel p-5 space-y-3">
               <div class="flex items-center justify-between">
-                <h3 class="text-sm font-bold text-steel-800">บันทึกข้อมูลหลังปรับปรุง (Pilot / 14-Day After)</h3>
+                <div>
+                  <h3 class="text-sm font-bold text-steel-800">บันทึกผลหลังปรับปรุง (ปิดงาน CAPA)</h3>
+                  <p class="text-[11px] text-slate-500">เลือก CAPA ที่แก้เสร็จแล้วกรอกยอดผลิตจริงเพื่อวัดผล</p>
+                </div>
                 <button type="button" onclick="loadDemoPost()" class="text-[11px] font-semibold text-steel-700 hover:underline">โหลดตัวอย่าง</button>
               </div>
               <div class="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">CAPA_ID</label>
-                  <input type="text" id="pCapaId" required value="CAPA-01" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">อ้างอิง CAPA_ID</label>
+                  <select id="pCapaId" required class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs bg-white font-semibold"></select>
                 </div>
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">WI_Rev_Updated</label>
-                  <input type="text" id="pWiRev" required value="WI-CNC-03 Rev.3" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Pilot Start</label>
-                  <input type="date" id="pStart" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Pilot End</label>
-                  <input type="date" id="pEnd" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Machines</label>
-                  <select id="pMachine" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">เครื่องจักร</label>
+                  <select id="pMachine" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs bg-white">
                     <option value="MC-03">MC-03</option>
                     <option value="MC-04">MC-04</option>
                     <option value="MC-01">MC-01</option>
@@ -707,23 +641,29 @@
                     <option value="MC-05">MC-05</option>
                   </select>
                 </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Cost (THB)</label>
-                  <input type="number" id="pCost" min="0" value="18500" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">วันเริ่มทดลอง</label>
+                  <input type="date" id="pStart" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">วันสิ้นสุด</label>
+                  <input type="date" id="pEnd" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
                 </div>
               </div>
               <div class="grid grid-cols-3 gap-2">
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Actual Qty</label>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">ยอดผลิต (Actual)</label>
                   <input type="number" id="pActual" min="1" required oninput="previewPostMath()" placeholder="2800" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Scrap Qty</label>
-                  <input type="number" id="pScrap" min="0" required oninput="previewPostMath()" placeholder="24" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs" />
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">งานเสีย (Scrap)</label>
+                  <input type="number" id="pScrap" min="0" required oninput="previewPostMath()" placeholder="22" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs" />
                 </div>
                 <div>
                   <label class="block text-[11px] font-semibold text-slate-600 mb-1">DT (นาที)</label>
-                  <input type="number" id="pDT" min="0" value="95" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs" />
+                  <input type="number" id="pDT" min="0" value="80" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs" />
                 </div>
               </div>
 
@@ -733,31 +673,30 @@
                   <div id="livePostRate" class="text-sm font-bold text-steel-800">-</div>
                 </div>
                 <div>
-                  <div class="text-[10px] text-slate-500">&Delta; pp vs Base</div>
+                  <div class="text-[10px] text-slate-500">&Delta; เทียบเดิม</div>
                   <div id="liveDeltaPp" class="text-sm font-bold text-emerald-700">-</div>
                 </div>
                 <div>
-                  <div class="text-[10px] text-slate-500">% Reduction</div>
+                  <div class="text-[10px] text-slate-500">ลดลง (%)</div>
                   <div id="livePctRed" class="text-sm font-bold text-emerald-700">-</div>
                 </div>
               </div>
 
               <div class="space-y-1.5 text-xs bg-slate-50 p-3 rounded-xl border border-slate-200">
-                <div class="font-semibold text-steel-800 mb-1">Closure Gate Checklist</div>
+                <div class="font-semibold text-steel-800 mb-1">เกณฑ์ปิดงาน (Closure Gate)</div>
                 <label class="flex items-center gap-2"><input type="checkbox" id="gateScrap" class="rounded accent-emerald-600" /> Scrap Rate ผ่านเป้า (&le; 1.20%)</label>
-                <label class="flex items-center gap-2"><input type="checkbox" id="gateWi" class="rounded accent-emerald-600" /> WI ฉบับอัปเดตถูกแจกจ่าย/เทรนครบ</label>
-                <label class="flex items-center gap-2"><input type="checkbox" id="gateSign" class="rounded accent-emerald-600" /> QA &amp; IE Sign-off (ยืนยันไม่เกิดซ้ำ)</label>
+                <label class="flex items-center gap-2"><input type="checkbox" id="gateSign" class="rounded accent-emerald-600" /> ยืนยันหน้างานแล้ว (ปิดสถานะ CAPA เป็น Closed อัตโนมัติ)</label>
               </div>
 
-              <input type="text" id="pSignoff" required placeholder="QA &amp; IE Sign-off เช่น สมชาย (IE) / นิดา (QA)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
-              <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2.5 rounded-xl transition">บันทึกผลหลังปรับปรุง</button>
+              <input type="text" id="pSignoff" required placeholder="ผู้ตรวจรับผล เช่น สมชาย (IE) / นิดา (QA)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+              <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2.5 rounded-xl transition">บันทึกผลและปิดงาน CAPA</button>
             </form>
 
             <div class="lg:col-span-7 panel p-5 flex flex-col">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div>
-                  <h4 class="text-sm font-bold text-steel-800">Before vs. After Comparison (Scrap Rate %)</h4>
-                  <p class="text-xs text-slate-500">เปรียบเทียบ Baseline 14 วัน กับข้อมูลหลังปรับปรุงรายเครื่องจักร</p>
+                  <h4 class="text-sm font-bold text-steel-800">เปรียบเทียบ Before vs. After (Scrap Rate %)</h4>
+                  <p class="text-xs text-slate-500">เทียบข้อมูลก่อนแก้ (สีแดง) กับหลังแก้ (สีเขียว)</p>
                 </div>
                 <div id="postSummaryPill" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700">ยังไม่มีข้อมูล</div>
               </div>
@@ -767,13 +706,11 @@
                   <thead class="bg-slate-100 text-slate-700 font-semibold">
                     <tr>
                       <th class="px-3 py-2">CAPA</th>
-                      <th class="px-3 py-2">Machine</th>
-                      <th class="px-3 py-2">WI_Rev</th>
+                      <th class="px-3 py-2">เครื่อง</th>
                       <th class="px-3 py-2 text-right">Scrap %</th>
                       <th class="px-3 py-2 text-right">&Delta; pp</th>
-                      <th class="px-3 py-2 text-right">Cost (฿)</th>
-                      <th class="px-3 py-2">Gate</th>
-                      <th class="px-3 py-2">Sign-off</th>
+                      <th class="px-3 py-2">เกณฑ์ปิดงาน</th>
+                      <th class="px-3 py-2">ผู้ตรวจรับ</th>
                     </tr>
                   </thead>
                   <tbody id="postTableBody" class="divide-y divide-slate-100"></tbody>
