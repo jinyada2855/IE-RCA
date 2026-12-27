@@ -1,14 +1,20 @@
-# IE RCA, 4W1H Fishbone, WI Audit & CAPA System (v2)
+# IE RCA, 4W1H Fishbone & CAPA System (v2)
 
-ชุดไฟล์สำหรับรันเว็บแอปพลิเคชันวิเคราะห์สาเหตุและพัฒนาสายการผลิต (Precision CNC Turning Line: MC-01 ถึง MC-05)
+เว็บแอปพลิเคชันวิเคราะห์สาเหตุและพัฒนาสายการผลิต (Precision CNC Turning Line: `MC-01` ถึง `MC-05`) สำหรับใช้งานจริงในโรงงาน ทั้งแบบ Offline และ Deploy ออนไลน์
 
-## โครงสร้างไฟล์ใน ZIP
-1. `IE_RCA_4W1H_Fishbone_WI_Audit_CAPA_v2.html` — ไฟล์เดียวจบ (Single-file App) ดับเบิลคลิกเปิดใช้งานในเบราว์เซอร์ได้ทันที
-2. `index.html` — เวอร์ชันแยกโครงสร้างไฟล์ (เชื่อมกับ `style.css` และ `app.js`) เหมาะสำหรับนำไปพัฒนาต่อใน VS Code หรือ AI Studio
-3. `style.css` — สไตล์ชีตทั้งหมดของระบบ
-4. `app.js` — สคริปต์ JavaScript ทั้งหมด (รวม 5 โมดูล, SheetJS Excel Import, Data Validation Gate, 6-Bone SVG Fishbone, 5-Why Audit Trail, WI Audit, CAPA Tracker, Post-Improvement Before/After และ JSON Backup)
+## โครงสร้างไฟล์หลัก
+1. `index.html` — หน้าเว็บหลัก (เชื่อมกับ `style.css`, `app.js` และไลบรารีใน `vendor/`) เหมาะสำหรับพัฒนาต่อและ Deploy บน Vercel / Railway
+2. `style.css` — สไตล์ชีตทั้งหมดของระบบ (Self-contained ทำงานได้แม้ไม่มีอินเทอร์เน็ต)
+3. `app.js` — สคริปต์ประมวลผลทั้งหมด (Login, SheetJS Excel Import + Join `03_Defect_Log`, Data Validation Gate, AI Auto-Analysis + Approval, 4W1H, 6M SVG Fishbone, Gemba Triage 4 ขั้น, CAPA Tracker, Post-Improvement Before/After และ JSON Backup)
+4. `IE_RCA_4W1H_Fishbone_WI_Audit_CAPA_v2.html` — เวอร์ชันไฟล์เดียวจบ (Single-file Offline App) ดับเบิลคลิกเปิดใช้งานได้ทันที
+5. `server.js` / `package.json` / `vercel.json` — ไฟล์สำหรับรันบน Node.js, Railway และ Vercel
 
-## วิธีใช้งาน
-- **ใช้งานทันที:** ดับเบิลคลิก `IE_RCA_4W1H_Fishbone_WI_Audit_CAPA_v2.html` หรือ `index.html` เพื่อเปิดใน Chrome / Edge
-- **นำเข้าข้อมูล Excel:** รองรับไฟล์ `.xlsx`, `.xls`, `.csv` โดยระบบมี **Data Validation Gate** ตรวจสอบรหัสเครื่องจักร (`MC-01`–`MC-05`) และ `Actual_Qty` ก่อนอนุมัติเข้าวิเคราะห์
-- **สำรองข้อมูล:** กดปุ่ม **"สำรอง JSON"** ในแถบด้านข้างเพื่อบันทึกงาน RCA/WI/CAPA และกด **"นำเข้า JSON"** เพื่อกู้คืนข้ามเครื่องได้
+## ขั้นตอนการใช้งาน (3 โมดูลหลัก)
+1. **1. นำเข้าข้อมูล & ภาพรวม:** อัปโหลดไฟล์ `.xlsx` / `.csv` (ตรวจสอบความถูกต้องผ่าน Data Validation Gate) ดู KPI, กราฟรายเครื่อง และ Pareto ของเสีย
+2. **2. วิเคราะห์สาเหตุ (RCA):** ตรวจสอบและอนุมัติผลวิเคราะห์ของเสียอันดับ 1 จากเอกสาร, ดู 4W1H, ก้างปลา 6M, ลำดับลงหน้างานตรวจ 4 ขั้น และบันทึกสาเหตุส่งเข้า CAPA
+3. **3. CAPA & วัดผลหลังแก้:** ติดตามงานแก้ไข, กด `วัดผล / ปิดงาน` เพื่อกรอกยอดผลิตหลังปรับปรุง, ดูกราฟ Before vs After และปิดงานอัตโนมัติเมื่อผ่านเป้า (`Scrap ≤ 1.20%`)
+
+## การรันและ Deploy
+- **ใช้งานในเครื่อง:** รัน `npm start` (หรือ `node server.js`) แล้วเปิด `http://localhost:8080/index.html`
+- **สำรองข้อมูล:** กดปุ่ม **สำรอง JSON** เพื่อบันทึกงาน RCA/CAPA และ **นำเข้า JSON** เพื่อกู้คืนข้ามเครื่องได้
+- **บัญชีทดลองเข้าสู่ระบบ:** `ie_engineer` / `1234`
